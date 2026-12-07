@@ -24,6 +24,6 @@ Personal notes vault (Obsidian), synced to GitHub with the [Obsidian Git](https:
     - OpenCode: terminal font **JetBrainsMono Nerd Font** plus the locale environment variables, in the plugin's settings.
 3. **Font:** `sudo pacman -S ttf-jetbrains-mono-nerd-basic` (Omarchy/Arch; provides JetBrainsMono Nerd Font).
 4. **OpenCode harness:** install the OpenCode CLI (main machine: pacman package `opencode`, v2.4.5-1). Clone the dotfiles repo and symlink `~/.config/opencode/opencode.json` and `~/.config/opencode/AGENTS.md` into it — see `AI/OpenCode-Harness.md` for the config layout.
-5. **Environment:** add `OMLX_BASE_URL` and `OMLX_API_KEY` exports to `~/.bashrc` (values from the oMLX admin UI on the Mac — see `AI/oMLX-Server.md`).
+5. **Environment:** set the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables (values from the oMLX admin UI on the Mac — see `AI/oMLX-Server.md`).
 6. **Font patch:** reapply the Obsidian 1.15.1 canvas font patch to `.obsidian/plugins/opencode/main.js` — four sites of `? "italic" : ""` → `? "italic" : "normal"`. See "Known local patches" in `AGENTS.md`.
 7. **Wayland flags (Linux):** put `--disable-gpu` and `--enable-wayland-ime` in `~/.config/obsidian/user-flags.conf`.

@@ -8,12 +8,12 @@ OpenCode is the agent harness that runs the model loop (prompt, tools, responses
 
 ## Versions
 
-| Component | Version | Verified |
-| --- | --- | --- |
-| OpenCode (harness CLI) | 2.4.5 | 2026-12-07 |
-| oMLX (inference engine) | 0.8.5 | 2026-12-07 |
-| Obsidian | 1.15.1 | 2026-12-07 |
-| OpenCode plugin (Obsidian) | 2.4.1 | 2026-12-07 |
+| Component | Version |
+| --- | --- |
+| OpenCode (harness CLI) | 2.4.5 |
+| oMLX (inference engine) | 0.8.5 |
+| Obsidian | 1.15.1 |
+| OpenCode plugin (Obsidian) | 2.4.1 |
 
 OpenCode reports its version via `opencode --version`; oMLX via `/openapi.json`; the plugin via its `manifest.json`. Update this table after any upgrade.
 
@@ -32,10 +32,10 @@ Edit the files at `~/.config/opencode/` — that is where the harness reads them
 
 ## Environment
 
-| Variable | Purpose | Set in |
-| --- | --- | --- |
-| `OMLX_BASE_URL` | oMLX server endpoint | `~/.bashrc` |
-| `OMLX_API_KEY` | oMLX server key | `~/.bashrc` |
+| Variable | Purpose |
+| --- | --- |
+| `OMLX_BASE_URL` | oMLX server endpoint |
+| `OMLX_API_KEY` | oMLX server key |
 
 ## How it runs
 

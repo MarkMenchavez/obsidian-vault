@@ -2,7 +2,7 @@
 
 *The machine oMLX runs on — the hardware that determines which models can be served, and at which quantization.*
 
-The inference engine itself — API surface, health, engine pool — is documented in [[oMLX]]; this note covers the host hardware and deployment. The OpenCode VM connects through QEMU's host alias; endpoint details live in [[oMLX]].
+The inference engine itself — API surface, health, engine pool — is documented in [[oMLX]]; this note covers the host hardware and deployment. Endpoint details live in [[oMLX]].
 
 ## Host machine
 
@@ -13,7 +13,7 @@ The inference engine itself — API surface, health, engine pool — is document
 | GPU cores | 40 |
 | Unified memory | 128 GB |
 
-Source: oMLX `/admin/api/device-info`, verified 2026-12-07.
+Source: oMLX `/admin/api/device-info`.
 
 ## Why the specs matter
 
@@ -31,7 +31,7 @@ Most of the served models came from two sources: oMLX's hardware recommendations
 | HF trending | Qwen4-35B-A3B (oQ8e quant, 57.8 GB) |
 | HF trending | Inkling-2-Mini (oQ4e quant, 15.7 GB) |
 
-Both HF-trending picks also appear in oMLX's popular list (`/admin/api/hf/recommended`, verified 2026-12-07): the Qwen4-35B-A3B family tops the trending chart — its oQ4e quant leads with 66.4k downloads, the oQ8e quant selected here has 13.3k — and Inkling-2-Mini-oQ4e-mtp follows with 64.8k downloads and 98 likes.
+Both HF-trending picks also appear in oMLX's popular list (`/admin/api/hf/recommended`): the Qwen4-35B-A3B family tops the trending chart — its oQ4e quant leads with 66.4k downloads, the oQ8e quant selected here has 13.3k — and Inkling-2-Mini-oQ4e-mtp follows with 64.8k downloads and 98 likes.
 
 ### The `iogpu.wired_limit_mb` factor
 
@@ -44,7 +44,7 @@ oMLX recommends increasing `iogpu.wired_limit_mb`; as of 2026-12-07 that has not
 
 This is why the two otherwise-unrouted quantizations (oQ3.5e and oQ4e) were downloaded — each is oMLX's best match at a different wired-limit setting. oQ6e (140.9 GB, larger than the machine's physical memory) runs in production anyway: the `specialist` agent uses it even with the wired limit unraised.
 
-Disk sizes are model-file sizes reported by oMLX (`/admin/api/oq/models`), verified 2026-12-07.
+Disk sizes are model-file sizes reported by oMLX (`/admin/api/oq/models`).
 
 ## oMLX deployment
 
@@ -68,7 +68,7 @@ Note: the admin API (`/admin/api/*`) accepts the same Bearer key as inference �
 | Authentication | Single Bearer key (`OMLX_API_KEY`) |
 | Admin API | `/admin/api/*` accepts the same key as inference |
 
-Anyone on the LAN who obtains the key gets full admin control — model management, settings, stats, sub-keys — not just inference, and the OpenCode provider only needs the inference endpoints. oMLX supports sub-keys (`/admin/api/sub-keys`); issuing a restricted key for the VM and keeping the master key for admin use is the obvious hardening step. Status as of 2026-12-07: single key in use, hardening not done.
+Anyone on the LAN who obtains the key gets full admin control — model management, settings, stats, sub-keys — not just inference, and the OpenCode provider only needs the inference endpoints. oMLX supports sub-keys (`/admin/api/sub-keys`); issuing a restricted key for OpenCode and keeping the master key for admin use is the obvious hardening step. Status as of 2026-12-07: single key in use, hardening not done.
 
 ## Throughput snapshot
 

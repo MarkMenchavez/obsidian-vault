@@ -2,7 +2,7 @@
 
 *The inference engine behind every model in this folder — an OpenAI-compatible server running on the host machine.*
 
-oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 Max, 40-core GPU, 128 GB) — see [[oMLX-Server]] for the hardware specs. The server is a Python/uvicorn app exposing an OpenAI-compatible API, reachable from this Linux VM at the QEMU host alias `10.0.2.2:8000`.
+oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 Max, 40-core GPU, 128 GB) — see [[oMLX-Server]] for the hardware specs. The server is a Python/uvicorn app exposing an OpenAI-compatible API.
 
 ## Version
 
@@ -10,7 +10,6 @@ oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 
 | --- | --- |
 | Server version | 0.8.5 |
 | API title | oMLX API |
-| Verified | 2026-12-07 |
 
 The version is reported only via `/openapi.json` (the `info.version` field); there is no `/version` endpoint.
 
@@ -23,7 +22,7 @@ The version is reported only via `/openapi.json` (the `info.version` field); the
 | `/health` | Health status and engine-pool stats |
 | `/openapi.json` | API spec, including the server version |
 
-Auth is a Bearer token; the endpoint and key come from `OMLX_BASE_URL` and `OMLX_API_KEY` (set in `~/.bashrc`).
+Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables.
 
 ## Engine pool
 
