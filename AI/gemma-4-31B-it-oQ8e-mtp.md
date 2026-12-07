@@ -2,6 +2,7 @@
 
 *The `scribe` agent's model — gemma used for writing tasks, with thinking enabled (16384-token budget).*
 *Selected on oMLX's recommendation as the "smarter, but slower" option; see [[oMLX-Server]].*
+*Served at its native context window: the scribe reads whole repositories to document them, which needs more than 131072 — see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
@@ -16,18 +17,18 @@
 
 ## Generation Defaults
 
-| Setting | Value |
-| --- | --- |
-| Native Context Window | 262144 |
-| Context Window | 131072 |
-| Max Tokens | 32768 |
-| Temperature | 1 |
-| Top P | 0.95 |
-| Top K | 64 |
-| Min P | Default |
-| Repetition Penalty | Default |
-| Presence Penalty | Default |
-| Force Sampling | Off |
+| Setting               | Value   |
+| --------------------- | ------- |
+| Native Context Window | 262144  |
+| Context Window        | 262144  |
+| Max Tokens            | 32768   |
+| Temperature           | 1       |
+| Top P                 | 0.95    |
+| Top K                 | 64      |
+| Min P                 | Default |
+| Repetition Penalty    | Default |
+| Presence Penalty      | Default |
+| Force Sampling        | Off     |
 
 ## Acceleration
 
@@ -71,7 +72,7 @@
 
 | Property | Value |
 | --- | --- |
-| Client context limit | 131072 |
+| Client context limit | 262144 |
 | Client output limit | 32768 |
 | Tools | Yes |
 | Image input | Yes |
@@ -79,3 +80,5 @@
 | Effort levels | — |
 
 Used by OpenCode agents: `scribe`.
+
+*Reasoning off is offered as an `off` variant that sends `chat_template_kwargs: {enable_thinking: false}` per request.*

@@ -96,7 +96,7 @@ Budget note: the two pinned models total ~79.2 GB against the ~108.7 GiB (~116.7
 
 ## Served models
 
-All seven models in this vault, with their native and server-side context lengths. Served windows are deliberately below native — see [[oMLX-Server]] for the decision and its revisit trigger; live values come from `/v1/models` (`max_model_len`).
+All seven models in this vault, with their native and server-side context lengths. Served windows are deliberately below native — gemma-4-31B-it excepted, raised to its native length — see [[oMLX-Server]] for the decision and its revisit trigger; live values come from `/v1/models` (`max_model_len`).
 
 | Model | Native context | Served context |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ All seven models in this vault, with their native and server-side context length
 | [[Qwen3.8-Flash-Next-oQ6e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ4e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] | 262144 | 131072 |
-| [[gemma-4-31B-it-oQ8e-mtp]] | 262144 | 131072 |
+| [[gemma-4-31B-it-oQ8e-mtp]] | 262144 | 262144 |
 | [[Inkling-2-Mini-oQ4e-mtp]] | 1048576 | 131072 |
 
 ## How OpenCode connects

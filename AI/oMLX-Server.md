@@ -60,14 +60,16 @@ Revisit trigger: first-token stalls after idle appear, or a workload needs a qua
 
 ## Decision: keep served context windows below native
 
-Every model is served with a context window below its native length: Qwen4-35B-A3B and Inkling-2-Mini are native at 1048576 tokens and served at 262144 and 131072; Qwen3.6-35B-A3B, the three Qwen3.8-Flash-Next quants, and gemma-4-31B-it are native at 262144 and served at 131072. Per-model values are in each model note's Generation Defaults and in [[oMLX]]'s served-models table; the live values come from `/v1/models` (`max_model_len`).
+Every model except gemma-4-31B-it is served with a context window below its native length: Qwen4-35B-A3B and Inkling-2-Mini are native at 1048576 tokens and served at 262144 and 131072; Qwen3.6-35B-A3B and the three Qwen3.8-Flash-Next quants are native at 262144 and served at 131072. Per-model values are in each model note's Generation Defaults and in [[oMLX]]'s served-models table; the live values come from `/v1/models` (`max_model_len`).
 
-Decided not to raise served windows to native. Rationale:
+Decided not to raise served windows to native wholesale. Rationale:
 
 - The KV cache scales with the context window: serving at native length would reserve cache for contexts no routed workload uses, on a machine whose unified memory is shared with macOS and desktop workloads (see Host machine).
-- No routed workload has hit a served cap so far.
+- The other models' routed workloads stay within their served windows.
 
-Revisit trigger: a workload actually hits the served cap — e.g. compaction over a long session truncated at the window. Then raise that model's served window only as far as the workload demands, not to native, and re-check the memory budget first: unlike raising max tokens, raising the context window grows the KV cache.
+gemma-4-31B-it is the deliberate exception, served at its native 262144: the `scribe` agent reads whole repositories to document them, and research showed that needs more than 131072.
+
+Revisit trigger: a workload demands more than its served window — observed truncation (e.g. compaction over a long session) or a researched need as with gemma. Then raise that model's served window only as far as the workload demands, and re-check the memory budget first: unlike raising max tokens, raising the context window grows the KV cache.
 
 ## oMLX deployment
 
