@@ -1,5 +1,6 @@
 # Qwen3.6-35B-A3B-oQ4e-mtp
 
+*The fast-work model — handles `general`, `explore`, and the background agents (`title`, `summary`, `compaction`).*
 *Used for fast AI work only — the smaller Thinking Budget and Limit Tool Result Tokens are intentional.*
 
 ## Basic Settings
