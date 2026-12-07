@@ -63,7 +63,7 @@
 
 ## OpenCode
 
-*Client-side values from the main-project `opencode.json`; see `OpenCode-Setup.md`.*
+*Client-side values from the main-project `opencode.json`; see [[OpenCode-Setup]].*
 
 | Property | Value |
 | --- | --- |

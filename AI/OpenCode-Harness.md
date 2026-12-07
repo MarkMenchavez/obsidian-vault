@@ -1,6 +1,6 @@
 # OpenCode Harness
 
-Reference for the OpenCode agent harness on this machine: what it is, where its configuration lives, how it is launched, and local quirks. For provider, model, and agent wiring see `OpenCode-Setup.md`.
+Reference for the OpenCode agent harness on this machine: what it is, where its configuration lives, how it is launched, and local quirks. For provider, model, and agent wiring see [[OpenCode-Setup]].
 
 ## What it is
 
@@ -38,5 +38,5 @@ The active files in `~/.config/opencode/` are symlinks into the dotfiles repo (`
 
 ## Related notes
 
-- `OpenCode-Setup.md` — provider, global settings, and the agent routing table
-- Model notes (`Qwen4-35B-A3B-oQ8e-mtp.md` and siblings) — server-side settings per model
+- [[OpenCode-Setup]] — provider, global settings, and the agent routing table
+- Model notes (`Qwen4-35B-A3B-oQ8e-mtp.md` and siblings) — server-side settings per model; linked from [[OpenCode-Setup]]

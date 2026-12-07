@@ -4,6 +4,8 @@ How the `omlx` provider and agent routing are configured for the main project's 
 
 On this machine the same file is also installed as the global harness config (`~/.config/opencode/opencode.json` symlinks to `~/Projects/dotfiles/opencode/opencode.json`), so these rules apply to every project unless a project-level config overrides them — e.g. `~/Projects/Playground/.opencode/opencode.jsonc` layers custom commands on top.
 
+The harness itself — install, config layout, run modes — is documented in [[OpenCode-Harness]].
+
 ## Provider
 
 | Property | Value |
@@ -41,6 +43,18 @@ On this machine the same file is also installed as the global harness config (`~
 | reviewer | Inkling-2-Mini-oQ4e-mtp | — | 16 | |
 | debugger | Inkling-2-Mini-oQ4e-mtp | — | 16 | |
 | scribe | gemma-4-31B-it-oQ8e-mtp | — | — | |
+
+## Models
+
+Server-side settings for each model:
+
+- [[Qwen4-35B-A3B-oQ8e-mtp]]
+- [[Qwen3.6-35B-A3B-oQ4e-mtp]]
+- [[Qwen3.8-Flash-Next-oQ6e-mtp]]
+- [[Qwen3.8-Flash-Next-oQ4e-mtp]]
+- [[Qwen3.8-Flash-Next-oQ3.5e-mtp]]
+- [[gemma-4-31B-it-oQ8e-mtp]]
+- [[Inkling-2-Mini-oQ4e-mtp]]
 
 ## Notes
 
