@@ -66,6 +66,8 @@
 
 ## OpenCode
 
+*Client-side values from the main-project `opencode.json`; see `OpenCode-Setup.md`.*
+
 | Property | Value |
 | --- | --- |
 | Client context limit | 262144 |
