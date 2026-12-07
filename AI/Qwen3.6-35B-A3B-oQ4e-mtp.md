@@ -19,6 +19,7 @@
 
 | Setting | Value |
 | --- | --- |
+| Native Context Window | 262144 |
 | Context Window | 131072 |
 | Max Tokens | 16384 |
 | Temperature | 1 |

@@ -2,8 +2,6 @@
 
 Open questions and follow-ups for the vault and the OpenCode setup. Check items off when resolved; remove or move resolved items into the relevant note.
 
-- [ ] **Keep served context windows below native; raise only if a workload demands it.** Native lengths exceed the served ones (Qwen4: 1M native vs 262144 served; Qwen3.6, Qwen3.8×3, gemma: 262144 native vs 131072 served; Inkling: 1M native vs 131072 served). Do not raise to native — full native context would fill the KV cache unnecessarily. Revisit only when a workload (e.g. compaction over long sessions) actually hits the served cap. Context: [[oMLX]], model notes.
-
 - [ ] **Confirm the client effort lists are intentional subsets.** The client declares `low, high, xhigh` (Qwen4) and `low, medium, high` (Qwen3.6, Inkling); the server offers `low, medium, high, xhigh, max` for all models. Align `opencode.json` or record the omissions as intentional. Context: [[OpenCode-Setup]], model notes.
 
 - [ ] **Configure client output limits per model.** Qwen4 and Qwen3.8-Flash-Next allow 65536 server-side but OpenCode caps output at 32768; decide the limits deliberately (especially for xhigh runs, where the 16384 thinking budget counts toward the output) and align `opencode.json` with the model notes. Context: [[OpenCode-Setup]], model notes.

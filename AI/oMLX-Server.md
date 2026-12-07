@@ -58,6 +58,17 @@ Decided not to raise `iogpu.wired_limit_mb`. Rationale:
 
 Revisit trigger: first-token stalls after idle appear, or a workload needs a quant that no longer fits. Then set the limit persistently — `sudo sysctl iogpu.wired_limit_mb=<MiB>` does not survive reboots; a LaunchDaemon is required. macOS caps GPU-wired memory at roughly 66–75% of unified memory by default, and oMLX's 95% proposal (124518 MiB on this machine, jundot/omlx issue #2800) assumes a headless box — the chosen value must leave headroom for macOS and desktop workloads.
 
+## Decision: keep served context windows below native
+
+Every model is served with a context window below its native length: Qwen4-35B-A3B and Inkling-2-Mini are native at 1048576 tokens and served at 262144 and 131072; Qwen3.6-35B-A3B, the three Qwen3.8-Flash-Next quants, and gemma-4-31B-it are native at 262144 and served at 131072. Per-model values are in each model note's Generation Defaults and in [[oMLX]]'s served-models table; the live values come from `/v1/models` (`max_model_len`).
+
+Decided not to raise served windows to native. Rationale:
+
+- The KV cache scales with the context window: serving at native length would reserve cache for contexts no routed workload uses, on a machine whose unified memory is shared with macOS and desktop workloads (see Host machine).
+- No routed workload has hit a served cap so far.
+
+Revisit trigger: a workload actually hits the served cap — e.g. compaction over a long session truncated at the window. Then raise that model's served window only as far as the workload demands, not to native, and re-check the memory budget first: unlike raising max tokens, raising the context window grows the KV cache.
+
 ## oMLX deployment
 
 | Property | Value |

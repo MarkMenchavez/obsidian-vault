@@ -17,17 +17,18 @@
 
 ## Generation Defaults
 
-| Setting            | Value   |
-| ------------------ | ------- |
-| Context Window     | 131072  |
-| Max Tokens         | 16384   |
-| Temperature        | 1       |
-| Top P              | Default |
-| Top K              | Default |
-| Min P              | Default |
-| Repetition Penalty | Default |
-| Presence Penalty   | Default |
-| Force Sampling     | Off     |
+| Setting               | Value   |
+| --------------------- | ------- |
+| Native Context Window | 1048576 |
+| Context Window        | 131072  |
+| Max Tokens            | 16384   |
+| Temperature           | 1       |
+| Top P                 | Default |
+| Top K                 | Default |
+| Min P                 | Default |
+| Repetition Penalty    | Default |
+| Presence Penalty      | Default |
+| Force Sampling        | Off     |
 
 ## Acceleration
 
