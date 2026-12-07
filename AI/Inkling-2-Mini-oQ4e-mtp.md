@@ -2,6 +2,7 @@
 
 *The `reviewer` agent model — a small reasoning model.*
 *Selected as a Hugging Face-trending model; see [[oMLX-Server]].*
+*Deliberately not pinned in oMLX: pinning it would leave too little engine-pool headroom for gemma (`scribe`) to load alongside the two pinned workhorses — see [[oMLX]]. Do not re-pin.*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
@@ -11,7 +12,7 @@
 | Model Alias | Inkling-2-Mini-oQ4e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
-| Pinned | On |
+| Pinned | Off |
 | Enable Thinking | On |
 
 ## Generation Defaults
