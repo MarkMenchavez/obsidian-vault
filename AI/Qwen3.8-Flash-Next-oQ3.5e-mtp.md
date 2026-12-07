@@ -2,12 +2,12 @@
 
 ## Basic Settings
 
-| Setting | Value |
-| --- | --- |
-| Model Alias | Qwen3.8-Flash-Next-oQ3.5e-mtp |
-| Model Type | Autodetect |
-| TTL (Seconds) | 600 |
-| Enable Thinking | On |
+| Setting         | Value                         |
+| --------------- | ----------------------------- |
+| Model Alias     | Qwen3.8-Flash-Next-oQ3.5e-mtp |
+| Model Type      | Autodetect                    |
+| TTL (Seconds)   | 600                           |
+| Enable Thinking | On                            |
 
 ## Generation Defaults
 
