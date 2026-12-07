@@ -1,48 +1,66 @@
+# Qwen3.8-Flash-Next-oQ3.5e-mtp
 
-Basic Settings
-Model Alias: Qwen3.8-Flash-Next-oQ3.5e-mtp
-Model Type: Autodetect
-TTL (Seconds): 600
-Enable Thinking: On
+## Basic Settings
 
-Generation Defaults
-Context Window: 131072
-Max Tokens: 65536
-Temperature: 1
-Top P: 0.95
-Top K: 20
-Min P: Default
-Repetition Penalty: Default
-Presence Penalty: Default
-Force Sampling: Off
+| Setting | Value |
+| --- | --- |
+| Model Alias | Qwen3.8-Flash-Next-oQ3.5e-mtp |
+| Model Type | Autodetect |
+| TTL (Seconds) | 600 |
+| Enable Thinking | On |
 
-Acceleration
-Lighning MTP: On
-Adaptive max depth: Model default
-DFlash: Off
-VLM MTP: Off
-INT8 Activation Prefill: On
-Minimum Prompt Tokens: 128
-Prefill Accelerator: Off
+## Generation Defaults
 
-Memory Saving
-SSD N-gram Offload: On
-MoE Expert Offload: On
-Resident Experts: 25%
-KV cache compression: On
-Format: Affine8
+| Setting | Value |
+| --- | --- |
+| Context Window | 131072 |
+| Max Tokens | 65536 |
+| Temperature | 1 |
+| Top P | 0.95 |
+| Top K | 20 |
+| Min P | Default |
+| Repetition Penalty | Default |
+| Presence Penalty | Default |
+| Force Sampling | Off |
 
-Advanced Settings
-Use external engine: Off
-Trust Remote Code: Off
-Thinking Budget: On 16384
-GPU Power Limit: Off
-Limit Tool Result Tokens: On 12288
-Guided Grammar: Off
-Reasoning Parser: qwen_3
-Chat Template Kwargs: None
-LoRA Adapter: None
+## Acceleration
 
-Experimental Features
-SpecPrefill: Off
+| Setting | Value |
+| --- | --- |
+| Lighning MTP | On |
+| Adaptive max depth | Model default |
+| DFlash | Off |
+| VLM MTP | Off |
+| INT8 Activation Prefill | On |
+| Minimum Prompt Tokens | 128 |
+| Prefill Accelerator | Off |
 
+## Memory Saving
+
+| Setting | Value |
+| --- | --- |
+| SSD N-gram Offload | On |
+| MoE Expert Offload | On |
+| Resident Experts | 25% |
+| KV cache compression | On |
+| Format | Affine8 |
+
+## Advanced Settings
+
+| Setting | Value |
+| --- | --- |
+| Use external engine | Off |
+| Trust Remote Code | Off |
+| Thinking Budget | On 16384 |
+| GPU Power Limit | Off |
+| Limit Tool Result Tokens | On 12288 |
+| Guided Grammar | Off |
+| Reasoning Parser | qwen_3 |
+| Chat Template Kwargs | None |
+| LoRA Adapter | None |
+
+## Experimental Features
+
+| Setting | Value |
+| --- | --- |
+| SpecPrefill | Off |
