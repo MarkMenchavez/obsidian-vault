@@ -10,14 +10,14 @@ OpenCode is the agent harness that runs the model loop (prompt, tools, responses
 
 | Layer | Location | Contents |
 | --- | --- | --- |
-| Harness config | `~/Projects/dotfiles/opencode/opencode.json` (symlinked machine-wide) | Providers, models, agents, compaction — maintained for the main project, currently active as the global config |
+| Harness config | `~/.config/opencode/opencode.json` | Providers, models, agents, compaction — maintained for the main project, active as the global config |
 | Project overrides | e.g. `~/Projects/Playground/.opencode/opencode.jsonc` | Per-project commands and settings layered on top of the harness config |
-| Global instructions | `~/Projects/dotfiles/opencode/AGENTS.md` | Tool-usage rules for every session |
+| Global instructions | `~/.config/opencode/AGENTS.md` | Tool-usage rules for every session |
 | Vault instructions | `AGENTS.md` (vault root) | Vault conventions; loaded when working here |
 | CLI preferences | `~/.config/opencode/cli.json` | Theme (local only) |
 | Server auth | `~/.config/opencode/service.json` | Local server password — redacted, never commit |
 
-The active files in `~/.config/opencode/` are symlinks into the dotfiles repo (`opencode.json` and `AGENTS.md`); `cli.json` and `service.json` exist only there. Edit the dotfiles copies. Broken symlinks that used to live in `~/Projects/.config/opencode/` (pointing at old `dotfiles/opencode-config/` and `dotfiles/opencode-agents/` paths) were removed on 2026-12-07, along with the empty `~/Projects/.config/` tree.
+Edit the files at `~/.config/opencode/` — that is where the harness reads them. `opencode.json` and `AGENTS.md` are symlinks into a dotfiles repo (so edits are version-controlled), while `cli.json` and `service.json` are plain local files. Leftover broken symlinks under the old `~/Projects/.config/opencode/` were removed on 2026-12-07.
 
 ## Environment
 

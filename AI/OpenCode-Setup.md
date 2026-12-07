@@ -2,7 +2,7 @@
 
 How the `omlx` provider and agent routing are configured for the main project's `opencode.json`. This is the source of truth for which agent uses which model; per-model server-side settings live in the sibling notes.
 
-On this machine the same file is also installed as the global harness config (`~/.config/opencode/opencode.json` symlinks to `~/Projects/dotfiles/opencode/opencode.json`), so these rules apply to every project unless a project-level config overrides them — e.g. `~/Projects/Playground/.opencode/opencode.jsonc` layers custom commands on top.
+On this machine the same file is also installed as the global harness config at `~/.config/opencode/opencode.json`, so these rules apply to every project unless a project-level config overrides them — e.g. `~/Projects/Playground/.opencode/opencode.jsonc` layers custom commands on top.
 
 The harness itself — install, config layout, run modes — is documented in [[OpenCode-Harness]].
 
