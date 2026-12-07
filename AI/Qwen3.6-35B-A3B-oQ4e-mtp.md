@@ -22,7 +22,7 @@
 | Native Context Window | 262144 |
 | Context Window | 131072 |
 | Max Tokens | 16384 |
-| Temperature | 1 |
+| Temperature | 0.7 |
 | Top P | 0.95 |
 | Top K | 20 |
 | Min P | Default |
@@ -85,4 +85,4 @@
 | Effort levels | low, medium, high |
 | Default effort | low |
 
-Used by OpenCode agents: `general` and `explore` (low, 12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps) — the latter three with reasoning turned off.
+Used by OpenCode agents: `general` and `explore` (low, 12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps) — the latter three turn thinking off with `reasoning_effort: none` plus `chat_template_kwargs: {enable_thinking: false}` in the request body.
