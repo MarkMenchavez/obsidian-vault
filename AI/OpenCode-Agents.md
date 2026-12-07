@@ -65,4 +65,4 @@ Technical writer and documentation specialist. Simplifies, reviews, and maintain
 | Persona prompts, descriptions, permissions | `~/Projects/Playground/.opencode/agents/*.md` |
 | Built-in agent behavior | OpenCode itself |
 
-Project agent files merge over the global config and win on conflicts — hence the 50-step Playground override for `reviewer` and `specialist`. Outside Playground the five custom personas have no charter: they exist as model/step presets with OpenCode's default agent behavior.
+Project agent files merge over the global config and win on conflicts — hence the 50-step Playground override for `reviewer` and `specialist`. Outside Playground the five custom personas have no charter: they exist as model/step presets with OpenCode's default agent behavior. The 16-vs-50 discrepancy is unresolved; the ideal setup is under research (tracked in [[TODO]]).
