@@ -50,5 +50,6 @@ Edit the files at `~/.config/opencode/` — that is where the harness reads them
 ## Related notes
 
 - [[OpenCode-Setup]] — provider, global settings, and the agent routing table
+- [[OpenCode-Agents]] — the agent personas: roles, guardrails, and where their charters live
 - [[oMLX]] — the inference engine serving the models, its API, and engine-pool stats
 - Model notes (`Qwen4-35B-A3B-oQ8e-mtp.md` and siblings) — server-side settings per model; linked from [[OpenCode-Setup]]
