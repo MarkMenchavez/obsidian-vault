@@ -76,6 +76,7 @@
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported (no toggle or effort levels) |
+| Default effort | low |
 
 Used by OpenCode agents: `reviewer` and `debugger` (16 steps each).
 
