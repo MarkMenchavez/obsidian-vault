@@ -20,8 +20,8 @@
 | --- | --- |
 | Native Context Window | 1048576 |
 | Context Window | 262144 |
-| Max Tokens | 65536 |
-| Temperature | 1 |
+| Max Tokens | 32768 |
+| Temperature | 0.7 |
 | Top P | 0.95 |
 | Top K | 20 |
 | Min P | Default |
@@ -52,17 +52,17 @@
 
 ## Advanced Settings
 
-| Setting | Value |
-| --- | --- |
-| Use external engine | Off |
-| Trust Remote Code | On (Required) |
-| Thinking Budget | On 16384 |
-| GPU Power Limit | Off |
-| Limit Tool Result Tokens | On 12288 |
-| Guided Grammar | Off |
-| Reasoning Parser | qwen_3 |
-| Chat Template Kwargs | None |
-| LoRA Adapter | None |
+| Setting                  | Value         |
+| ------------------------ | ------------- |
+| Use external engine      | Off           |
+| Trust Remote Code        | On (Required) |
+| Thinking Budget          | On 16384      |
+| GPU Power Limit          | Off           |
+| Limit Tool Result Tokens | On 16384      |
+| Guided Grammar           | Off           |
+| Reasoning Parser         | qwen_3        |
+| Chat Template Kwargs     | None          |
+| LoRA Adapter             | None          |
 
 ## Experimental Features
 
@@ -81,9 +81,7 @@
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported, toggleable |
-| Effort levels | low, high, xhigh |
+| Effort levels | low, medium, high, xhigh |
 | Default effort | low |
 
 Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), and as the default model.
-
-*The server allows 65536 max tokens; OpenCode caps client output at 32768.*
