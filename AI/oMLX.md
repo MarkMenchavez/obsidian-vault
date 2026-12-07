@@ -2,7 +2,7 @@
 
 *The inference engine behind every model in this folder — an OpenAI-compatible server running on the host machine.*
 
-oMLX serves the local LLMs that OpenCode talks to. It describes itself as "LLM inference, optimized for your Mac", and from this Linux VM it is reachable at the QEMU host alias `10.0.2.2:8000` — so the host is a Mac. The server is a Python/uvicorn app exposing an OpenAI-compatible API.
+oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 Max, 128 GB) — see [[oMLX-Server]] for the hardware and network topology. The server is a Python/uvicorn app exposing an OpenAI-compatible API, reachable from this Linux VM at the QEMU host alias `10.0.2.2:8000`.
 
 ## Version
 
