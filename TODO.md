@@ -2,7 +2,7 @@
 
 Open questions and follow-ups for the vault and the OpenCode setup. Check items off when resolved; remove or move resolved items into the relevant note.
 
-- [ ] **Confirm the client effort lists are intentional subsets.** The client declares `low, high, xhigh` (Qwen4) and `low, medium, high` (Qwen3.6, Inkling); the server offers `low, medium, high, xhigh, max` for all models. Align `opencode.json` or record the omissions as intentional. Context: [[OpenCode-Setup]], model notes.
+- [ ] **Confirm the client effort lists are intentional subsets.** Verified against oMLX: any of `low, medium, high, xhigh, max` is accepted on every model (probed Qwen3.6 `medium` and Qwen4 `max`), so the client lists are pure client-side curation. Differences per model: Qwen3.8 ×3 declare `low, medium, xhigh` — an exact mirror of their oMLX-configured efforts (`high` is absent server-side, not omitted by the client); gemma declares no efforts, matching its binary `off/on` levels; Qwen3.6 and Inkling declare `low, medium, high`, omitting `xhigh`/`max` — consistent with their fast-work and reviewer roles; Qwen4 declares `low, high, xhigh`, omitting `medium` and `max` — the one unconfirmed choice. Decide: align `opencode.json` or record the omissions as intentional. Context: [[OpenCode-Setup]], model notes.
 
 - [ ] **Configure client output limits per model.** Qwen4 and Qwen3.8-Flash-Next allow 65536 server-side but OpenCode caps output at 32768; decide the limits deliberately (especially for xhigh runs, where the 16384 thinking budget counts toward the output) and align `opencode.json` with the model notes. Context: [[OpenCode-Setup]], model notes.
 
