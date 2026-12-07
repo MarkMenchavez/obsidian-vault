@@ -15,6 +15,10 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 
 - `Qwen3.6-35B-A3B-oQ4e-mtp` intentionally uses a smaller Thinking Budget and Limit Tool Result Tokens than the other models — it is meant for fast AI work only. Do not "fix" this inconsistency.
 
+## Known local patches
+
+- `.obsidian/plugins/opencode/main.js` carries a local patch (commit `99ac6b7`) for the Obsidian 1.15.1 / Electron canvas leading-space font bug that garbles the embedded OpenCode terminal. Do not revert it as vendored-code drift. If a plugin update overwrites it and the terminal garbles again, reapply the same change: four sites of `? "italic" : ""` → `? "italic" : "normal"`.
+
 ## Before committing
 
 - Lint must pass with 0 issues: `npx markdownlint-cli2 "**/*.md"`.
