@@ -21,6 +21,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 ## Domain knowledge
 
 - `Qwen3.6-35B-A3B-oQ4e-mtp` intentionally uses a smaller Thinking Budget and Limit Tool Result Tokens than the other models — it is meant for fast AI work only. Do not "fix" this inconsistency.
+- `Qwen3.8-Flash-Next-oQ3.5e-mtp` and `Qwen3.8-Flash-Next-oQ4e-mtp` are intentionally unrouted: each was downloaded because oMLX recommends it as the best match at a different `iogpu.wired_limit_mb` setting (see `AI/oMLX-Server.md`). Do not remove them as unused.
 
 ## Known local patches
 

@@ -1,6 +1,7 @@
 # Qwen3.8-Flash-Next-oQ4e-mtp
 
 *Spare quantization of Qwen3.8-Flash-Next — defined in the provider but no agent routes to it.*
+*Downloaded because oMLX tags it the best match once `iogpu.wired_limit_mb` is raised (100.3 GB on disk); see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings

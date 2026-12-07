@@ -17,7 +17,30 @@ Source: oMLX `/admin/api/device-info`, verified 2026-12-07.
 
 ## Why the specs matter
 
-The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). The quantization tiers in the model aliases — oQ8e, oQ6e, oQ4e, oQ3.5e — trade precision for memory footprint, which is what lets several models coexist in the pool: the highest-precision quant (oQ8e) goes to the default and flagship models, while fast-work and spare roles run lower quants. The 40 GPU cores and unified-memory bandwidth behind them produce the throughput in the snapshot below.
+The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them produce the throughput in the snapshot below.
+
+## Model selection
+
+Most of the served models came from oMLX's recommendations for this hardware:
+
+| oMLX recommendation | Model |
+| --- | --- |
+| Best match | Qwen3.8-Flash-Next |
+| Smarter, but slower | gemma-4-31B-it |
+| Faster, but less capable | Qwen3.6-35B-A3B |
+
+### The `iogpu.wired_limit_mb` factor
+
+oMLX recommends increasing `iogpu.wired_limit_mb`; as of 2026-12-07 that has not been done (tracked in [[TODO]]). The setting changes what oMLX proposes:
+
+| Wired limit | Best-match quant | On disk | Effect |
+| --- | --- | --- | --- |
+| Default (current) | Qwen3.8-Flash-Next oQ3.5e | 90.7 GB | Fits within the default limit |
+| Raised (oMLX-recommended) | Qwen3.8-Flash-Next oQ4e | 100.3 GB | Unlocks bigger models; oMLX lists oQ6e as available |
+
+This is why the two otherwise-unrouted quantizations (oQ3.5e and oQ4e) were downloaded — each is oMLX's best match at a different wired-limit setting. oQ6e (140.9 GB, larger than the machine's physical memory) runs in production anyway: the `specialist` agent uses it even with the wired limit unraised.
+
+Disk sizes are model-file sizes reported by oMLX (`/admin/api/oq/models`), verified 2026-12-07.
 
 ## oMLX deployment
 
