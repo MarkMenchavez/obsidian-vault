@@ -43,11 +43,19 @@ Live source: `/admin/api/global-settings` (the full config is served there). Not
 | `cache.hot_cache_only` | `false` |
 | `cache.hot_cache_max_size` | `"0"` — hot cache off |
 | `cache.ssd_cache_max_size` | `"278GB"` — cold cache fixed at 15% of the disk |
+| `cache.hot_cache_write_through` | `false` |
+| `cache.initial_cache_blocks` | `256` |
+| `cache.ane_compile_cache` | `false` — reuse compiled ANE programs: off |
+| `cache.gdn_snapshot_storage` | `"auto"` |
+| `cache.gdn_ssd_pending_max_size` | `"512MB"` — SSD write buffer |
+| `cache.gdn_sidecar_precision` | `"fp32"` — SSD snapshot precision |
 | `idle_timeout.idle_timeout_seconds` | `1800` — 30 minutes |
 | `server.distributed_inference_enabled` | `false` — off |
 | `server.burst_decode_mode` | `"balanced"` |
 | `server.preserve_mid_system_cache` | `true` — on; preserves the prefix cache for mid-conversation system notes |
 | `server.gpu_keep_warm_idle_window` | `300.0` — keeps the GPU awake for 5 minutes after requests |
+| `server.max_audio_upload_size` | `"100MB"` |
+| `server.sse_keepalive_mode` | `"chunk"` |
 
 Sampling defaults:
 
