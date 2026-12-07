@@ -45,6 +45,18 @@ Live source: `/admin/api/global-settings` (the full config is served there). Not
 | `cache.ssd_cache_max_size` | `"278GB"` — cold cache fixed at 15% of the disk |
 | `idle_timeout.idle_timeout_seconds` | `1800` — 30 minutes |
 
+Sampling defaults:
+
+| Setting | Value |
+| --- | --- |
+| `sampling.max_context_window_policy` | `null` — no global context-window cap |
+| `sampling.max_context_window` | `32768` — fallback context window |
+| `sampling.max_tokens` | `32768` |
+| `sampling.temperature` | `1.0` |
+| `sampling.top_p` | `0.95` |
+| `sampling.top_k` | `0` |
+| `sampling.repetition_penalty` | `1.0` — disabled |
+
 `/health` additionally reports a `default_model` (`Qwen3.6-35B-A3B-oQ4e-mtp`) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
 
 ## Engine pool
