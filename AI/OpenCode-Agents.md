@@ -33,7 +33,7 @@ Senior .NET 10 implementation engineer. Writes, builds, and tests code within ap
 
 ### specialist
 
-Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 16 steps globally, 50 in Playground.
+Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 16 steps globally, 50 in Playground. It is invoked only when Qwen4 cannot do the job — a fallback, not a daily driver; that rationale is why it stays on Qwen3.8-Flash-Next-oQ6e despite the slower serving path (MoE expert + SSD offload).
 
 ### debugger
 
