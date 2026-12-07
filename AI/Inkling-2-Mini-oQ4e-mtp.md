@@ -1,6 +1,6 @@
 # Inkling-2-Mini-oQ4e-mtp
 
-*The `reviewer` and `debugger` agent model — a small non-reasoning model with a 16-step budget.*
+*The `reviewer` and `debugger` agent model — a small reasoning model with a 16-step budget.*
 *Selected as a Hugging Face-trending model; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
