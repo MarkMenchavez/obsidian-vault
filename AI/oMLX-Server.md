@@ -37,7 +37,7 @@ Both HF-trending picks also appear in oMLX's popular list (`/admin/api/hf/recomm
 
 ### The `iogpu.wired_limit_mb` factor
 
-oMLX recommends increasing `iogpu.wired_limit_mb`; that has not been done (tracked in [[TODO]]). The setting changes what oMLX proposes:
+oMLX recommends increasing `iogpu.wired_limit_mb`; the decision is to leave it unset (see below). The setting changes what oMLX proposes:
 
 | Wired limit | Best-match quant | On disk | Effect |
 | --- | --- | --- | --- |
@@ -47,6 +47,16 @@ oMLX recommends increasing `iogpu.wired_limit_mb`; that has not been done (track
 This is why the two otherwise-unrouted quantizations (oQ3.5e and oQ4e) were downloaded — each is oMLX's best match at a different wired-limit setting. oQ6e (140.9 GB, larger than the machine's physical memory) runs in production anyway: the `specialist` agent uses it even with the wired limit unraised.
 
 Disk sizes are model-file sizes reported by oMLX (`/admin/api/oq/models`).
+
+### Decision: keep the wired limit unset
+
+Decided not to raise `iogpu.wired_limit_mb`. Rationale:
+
+- Every routed model works correctly at the default limit. The only observed cost is slower serving on the rarely used `specialist` agent — and that agent runs Qwen3.8-Flash-Next oQ6e (140.9 GB on disk, beyond the machine's 128 GB), which streams regardless of the wired limit, so raising it would not fix that slowness.
+- The documented risk of an unset limit — first-token stalls after idle (jundot/omlx issues #5516 and #4040) — has not been observed on this host.
+- oMLX's internal memory management already covers the gap: `/admin/api/global-settings` reports a nonzero effective wired limit (~107.5 GiB) even though the sysctl is unset. Note: the admin API reports oMLX's effective limit and request, not the sysctl value — verify with `sysctl iogpu.wired_limit_mb` on the host.
+
+Revisit trigger: first-token stalls after idle appear, or a workload needs a quant that no longer fits. Then set the limit persistently — `sudo sysctl iogpu.wired_limit_mb=<MiB>` does not survive reboots; a LaunchDaemon is required. macOS caps GPU-wired memory at roughly 66–75% of unified memory by default, and oMLX's 95% proposal (124518 MiB on this machine, jundot/omlx issue #2800) assumes a headless box — the chosen value must leave headroom for macOS and desktop workloads.
 
 ## oMLX deployment
 
