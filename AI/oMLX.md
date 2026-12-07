@@ -33,9 +33,17 @@ Live source: `/admin/api/global-settings` (the full config is served there). Not
 | Setting | Value |
 | --- | --- |
 | `model.model_fallback` | `false` — a request for a model that is not available is rejected instead of being routed to the default model |
-| `scheduler.max_concurrent_requests` | `8` |
 | `memory.prefill_memory_guard` | `true` — on, tier `aggressive` (`memory_guard_tier`) |
-| `idle_timeout.idle_timeout_seconds` | `1800` |
+| `scheduler.max_concurrent_requests` | `8` |
+| `scheduler.embedding_batch_size` | `32` |
+| `scheduler.chunked_prefill` | `false` — off |
+| `scheduler.concurrent_priority` | `"balanced"` |
+| `scheduler.prefill_priority` | `"context"` — long-prompt handling: max context |
+| `cache.enabled` | `true` — on |
+| `cache.hot_cache_only` | `false` |
+| `cache.hot_cache_max_size` | `"0"` — hot cache off |
+| `cache.ssd_cache_max_size` | `"278GB"` — cold cache fixed at 15% of the disk |
+| `idle_timeout.idle_timeout_seconds` | `1800` — 30 minutes |
 
 `/health` additionally reports a `default_model` (`Qwen3.6-35B-A3B-oQ4e-mtp`) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
 
