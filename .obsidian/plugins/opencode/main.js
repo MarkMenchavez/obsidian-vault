@@ -6332,7 +6332,7 @@ var require_addon_canvas = __commonJS({
             this._ctx.beginPath(), this._ctx.rect(0, e3 * this._deviceCellHeight, this._bufferService.cols * this._deviceCellWidth, this._deviceCellHeight), this._ctx.clip();
           }
           _getFont(e3, t3) {
-            return `${t3 ? "italic" : ""} ${e3 ? this._optionsService.rawOptions.fontWeightBold : this._optionsService.rawOptions.fontWeight} ${this._optionsService.rawOptions.fontSize * this._coreBrowserService.dpr}px ${this._optionsService.rawOptions.fontFamily}`;
+            return `${t3 ? "italic" : "normal"} ${e3 ? this._optionsService.rawOptions.fontWeightBold : this._optionsService.rawOptions.fontWeight} ${this._optionsService.rawOptions.fontSize * this._coreBrowserService.dpr}px ${this._optionsService.rawOptions.fontFamily}`;
           }
         }
         t2.BaseRenderLayer = u;
@@ -7130,7 +7130,7 @@ var require_addon_canvas = __commonJS({
             }
             const y = this._getBackgroundColor(S, M, f2, C2);
             this._tmpCtx.globalCompositeOperation = "copy", this._tmpCtx.fillStyle = y.css, this._tmpCtx.fillRect(0, 0, this._tmpCanvas.width, this._tmpCanvas.height), this._tmpCtx.globalCompositeOperation = "source-over";
-            const R = u2 ? this._config.fontWeightBold : this._config.fontWeight, A = p ? "italic" : "";
+            const R = u2 ? this._config.fontWeightBold : this._config.fontWeight, A = p ? "italic" : "normal";
             this._tmpCtx.font = `${A} ${R} ${this._config.fontSize * this._config.devicePixelRatio}px ${this._config.fontFamily}`, this._tmpCtx.textBaseline = s2.TEXT_BASELINE;
             const D = 1 === h2.length && (0, o.isPowerlineGlyph)(h2.charCodeAt(0)), T = 1 === h2.length && (0, o.isRestrictedPowerlineGlyph)(h2.charCodeAt(0)), k = this._getForegroundColor(t3, S, M, i3, b, L, f2, C2, u2, (0, o.treatGlyphAsBackgroundColor)(h2.charCodeAt(0)));
             this._tmpCtx.fillStyle = k.css;
@@ -8809,7 +8809,7 @@ void main() {
             }
             const M = this._getBackgroundColor(T, R, v, C);
             this._tmpCtx.globalCompositeOperation = "copy", this._tmpCtx.fillStyle = M.css, this._tmpCtx.fillRect(0, 0, this._tmpCanvas.width, this._tmpCanvas.height), this._tmpCtx.globalCompositeOperation = "source-over";
-            const S = p2 ? this._config.fontWeightBold : this._config.fontWeight, D = E ? "italic" : "";
+            const S = p2 ? this._config.fontWeightBold : this._config.fontWeight, D = E ? "italic" : "normal";
             this._tmpCtx.font = `${D} ${S} ${this._config.fontSize * this._config.devicePixelRatio}px ${this._config.fontFamily}`, this._tmpCtx.textBaseline = s2.TEXT_BASELINE;
             const x = 1 === c2.length && (0, r.isPowerlineGlyph)(c2.charCodeAt(0)), I = 1 === c2.length && (0, r.isRestrictedPowerlineGlyph)(c2.charCodeAt(0)), O = this._getForegroundColor(t3, T, R, i3, A, L, v, C, p2, (0, r.treatGlyphAsBackgroundColor)(c2.charCodeAt(0)));
             this._tmpCtx.fillStyle = O.css;
@@ -9238,7 +9238,7 @@ void main() {
             this._ctx.beginPath(), this._ctx.rect(e3 * this._deviceCellWidth, t3 * this._deviceCellHeight, i3 * this._deviceCellWidth, this._deviceCellHeight), this._ctx.clip();
           }
           _getFont(e3, t3, i3) {
-            return `${i3 ? "italic" : ""} ${t3 ? e3.options.fontWeightBold : e3.options.fontWeight} ${e3.options.fontSize * this._coreBrowserService.dpr}px ${e3.options.fontFamily}`;
+            return `${i3 ? "italic" : "normal"} ${t3 ? e3.options.fontWeightBold : e3.options.fontWeight} ${e3.options.fontSize * this._coreBrowserService.dpr}px ${e3.options.fontFamily}`;
           }
         }
         t2.BaseRenderLayer = a;
