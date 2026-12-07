@@ -1,6 +1,6 @@
 # gemma-4-31B-it-oQ8e-mtp
 
-*The `scribe` agent's model — non-reasoning gemma used for writing tasks.*
+*The `scribe` agent's model — gemma used for writing tasks, with thinking enabled (16384-token budget).*
 *Selected on oMLX's recommendation as the "smarter, but slower" option; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
@@ -53,7 +53,7 @@
 | GPU Power Limit | Off |
 | Limit Tool Result Tokens | On 12288 |
 | Guided Grammar | Off |
-| Reasoning Parser | qemma4 |
+| Reasoning Parser | gemma_4 |
 | Chat Template Kwargs | None |
 | LoRA Adapter | None |
 
