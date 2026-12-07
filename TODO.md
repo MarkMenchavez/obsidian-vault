@@ -6,6 +6,4 @@ Open questions and follow-ups for the vault and the OpenCode setup. Check items 
 
 - [ ] **Configure client output limits per model.** Qwen4 resolved: server max tokens lowered 65536 → 32768 to match OpenCode's client cap. Remaining mismatch: Qwen3.8-Flash-Next allows 65536 server-side but OpenCode caps output at 32768 — decide deliberately; thinking budgets count toward the output cap (oQ6e's is now 24576, so an xhigh run leaves ~8k tokens for the answer). gemma (32768), Qwen3.6 and Inkling (16384) already match client and server. Context: [[OpenCode-Setup]], model notes.
 
-- [ ] **Evaluate Qwen3.6's server max tokens (16384).** `compaction` and `summary` summarize sessions up to 131k context on Qwen3.6; a 16384-token output cap may truncate. Raising max tokens does not affect the KV cache (unlike raising the context window), so the native-context concern does not apply. Context: [[Qwen3.6-35B-A3B-oQ4e-mtp]].
-
 - [ ] **Evaluate enabling chunked prefill on oMLX.** `scheduler.chunked_prefill` is currently `false`; enabling it may speed up long prefills (relevant at Qwen4's 262k window). Test before/after. Context: [[oMLX]].
