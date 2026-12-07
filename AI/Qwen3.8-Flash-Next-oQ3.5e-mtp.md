@@ -82,8 +82,8 @@
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported, toggleable |
-| Effort levels | low, medium, xhigh |
-| Default effort | — |
+| Effort levels | low, medium, high, xhigh |
+| Default effort | medium |
 
 Used by OpenCode agents: none — defined in the provider but no agent routes to it.
 
