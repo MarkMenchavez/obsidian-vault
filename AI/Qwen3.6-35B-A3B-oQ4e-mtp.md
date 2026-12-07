@@ -1,6 +1,7 @@
 # Qwen3.6-35B-A3B-oQ4e-mtp
 
 *The fast-work model — handles `general`, `explore`, and the background agents (`title`, `summary`, `compaction`).*
+*Selected on oMLX's recommendation as the "faster, but less capable" option; see [[oMLX-Server]].*
 *Used for fast AI work only — the smaller Thinking Budget and Limit Tool Result Tokens are intentional.*
 *Server-side settings read from [[oMLX]].*
 

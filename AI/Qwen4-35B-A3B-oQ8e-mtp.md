@@ -1,6 +1,7 @@
 # Qwen4-35B-A3B-oQ8e-mtp
 
 *The default model and main workhorse — handles `plan`, `build`, and `architect`.*
+*Selected from the Hugging Face-trending Qwen4-35B-A3B family; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings

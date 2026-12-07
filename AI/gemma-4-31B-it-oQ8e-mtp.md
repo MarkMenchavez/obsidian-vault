@@ -1,6 +1,7 @@
 # gemma-4-31B-it-oQ8e-mtp
 
 *The `scribe` agent's model — non-reasoning gemma used for writing tasks.*
+*Selected on oMLX's recommendation as the "smarter, but slower" option; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings

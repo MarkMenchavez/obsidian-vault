@@ -1,6 +1,7 @@
 # Qwen3.8-Flash-Next-oQ6e-mtp
 
 *The `specialist` agent's model — runs at xhigh reasoning with a 16-step budget.*
+*The Qwen3.8-Flash-Next family is oMLX's "best match" recommendation for this hardware; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
