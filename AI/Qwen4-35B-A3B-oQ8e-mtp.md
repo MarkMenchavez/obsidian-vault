@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B-oQ8e-mtp
 
-*The default model and main workhorse — handles `plan`, `build`, and `architect`.*
+*The default model and main workhorse — handles `plan`, `build`, `architect`, and `debugger`.*
 *Selected from the Hugging Face-trending Qwen4-35B-A3B family; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
@@ -82,6 +82,6 @@
 | Effort levels | low, high, xhigh |
 | Default effort | low |
 
-Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), and as the default model.
+Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), and as the default model.
 
 *The server allows 65536 max tokens; OpenCode caps client output at 32768.*

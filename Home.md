@@ -18,7 +18,7 @@ Index of this vault — the hub of the graph.
 - [[Qwen3.8-Flash-Next-oQ4e-mtp]] — spare quant (oMLX best match at a raised wired limit)
 - [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] — spare quant (oMLX best match at the default wired limit)
 - [[gemma-4-31B-it-oQ8e-mtp]] — scribe agent
-- [[Inkling-2-Mini-oQ4e-mtp]] — reviewer and debugger agent
+- [[Inkling-2-Mini-oQ4e-mtp]] — reviewer agent
 
 ## Follow-ups
 

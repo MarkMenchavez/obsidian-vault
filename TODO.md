@@ -15,8 +15,6 @@ Open questions and follow-ups for the vault and the OpenCode setup. Check items 
 
 - [ ] **Raise TTLs for the working-set models.** gemma (300 s) and Inkling-2-Mini (300 s) — and possibly Qwen3.8-Flash-Next (600 s) — reload from disk after every build/review gap; consider 14400 s like Qwen4/Qwen3.6. Check engine-pool headroom first (two models loaded ≈ 83.6 GB of the ~116.8 GB ceiling); interacts with the `iogpu.wired_limit_mb` item above. Context: model notes, [[oMLX]].
 
-- [ ] **Reassign the `debugger` agent to Qwen4-35B-A3B at high effort.** Root-cause analysis on Inkling-2-Mini (smallest model, 8192-token output limit) may be underpowered; Qwen4 oQ8e is fully resident (57.8 GB). Evaluate and update the routing in `opencode.json`. Context: [[OpenCode-Setup]], [[OpenCode-Agents]].
-
 - [ ] **Configure client output limits per model.** Qwen4 and Qwen3.8-Flash-Next allow 65536 server-side but OpenCode caps output at 32768; decide the limits deliberately (especially for xhigh runs, where the 16384 thinking budget counts toward the output) and align `opencode.json` with the model notes. Context: [[OpenCode-Setup]], model notes.
 
 - [ ] **Evaluate Qwen3.6's server max tokens (16384).** `compaction` and `summary` summarize sessions up to 131k context on Qwen3.6; a 16384-token output cap may truncate. Raising max tokens does not affect the KV cache (unlike raising the context window), so the native-context concern does not apply. Context: [[Qwen3.6-35B-A3B-oQ4e-mtp]].

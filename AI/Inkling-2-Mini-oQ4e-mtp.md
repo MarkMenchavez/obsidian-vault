@@ -1,6 +1,6 @@
 # Inkling-2-Mini-oQ4e-mtp
 
-*The `reviewer` and `debugger` agent model — a small reasoning model.*
+*The `reviewer` agent model — a small reasoning model.*
 *Selected as a Hugging Face-trending model; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
@@ -78,4 +78,4 @@
 | Reasoning | Supported (no toggle or effort levels) |
 | Default effort | low |
 
-Used by OpenCode agents: `reviewer` and `debugger`.
+Used by OpenCode agents: `reviewer`.

@@ -41,7 +41,7 @@ The harness itself — install, config layout, run modes — is documented in [[
 | compaction | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off |
 | specialist | Qwen3.8-Flash-Next-oQ6e-mtp | xhigh | — | |
 | reviewer | Inkling-2-Mini-oQ4e-mtp | — | — | |
-| debugger | Inkling-2-Mini-oQ4e-mtp | — | — | |
+| debugger | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
 | scribe | gemma-4-31B-it-oQ8e-mtp | — | — | |
 
 ## Models
