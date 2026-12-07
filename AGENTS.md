@@ -1,4 +1,4 @@
-# AGENT.md — guidance for AI agents working in this vault
+# AGENTS.md — guidance for AI agents working in this vault
 
 This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable, and committed with clear messages. See `README.md` for vault conventions.
 
