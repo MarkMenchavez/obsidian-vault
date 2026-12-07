@@ -1,5 +1,7 @@
 # gemma-4-31B-it-oQ8e-mtp
 
+*The `scribe` agent's model — non-reasoning gemma used for writing tasks.*
+
 ## Basic Settings
 
 | Setting | Value |

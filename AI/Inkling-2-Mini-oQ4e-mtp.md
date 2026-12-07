@@ -1,5 +1,7 @@
 # Inkling-2-Mini-oQ4e-mtp
 
+*The `reviewer` and `debugger` agent model — a small non-reasoning model with a 16-step budget.*
+
 ## Basic Settings
 
 | Setting | Value |

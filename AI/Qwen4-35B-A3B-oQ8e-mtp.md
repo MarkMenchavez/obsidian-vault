@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B-oQ8e-mtp
 
+*The default model and main workhorse — handles `plan`, `build`, and `architect`.*
+
 ## Basic Settings
 
 | Setting | Value |

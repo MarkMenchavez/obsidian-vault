@@ -11,6 +11,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 ## Note format
 
 - Start with a single `#` heading equal to the model's alias, followed by `##` sections.
+- Model notes open with a one-line italic description of the model's role (e.g. which agents use it) right under the heading.
 - Present settings as `Setting | Value` tables. Keep values verbatim from the source app unless explicitly asked to change them.
 
 ## Domain knowledge
