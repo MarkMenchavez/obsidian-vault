@@ -21,8 +21,10 @@ The version is reported only via `/openapi.json` (the `info.version` field); the
 | `/v1/chat/completions` | Inference — what the OpenCode `omlx` provider calls |
 | `/health` | Health status and engine-pool stats |
 | `/openapi.json` | API spec, including the server version |
+| `/admin/api/models` | All models on disk, with loaded state |
+| `/admin/api/global-settings` | Full server configuration — scheduler, memory guard, cache, sampling defaults |
 
-Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables.
+Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables. The admin API (`/admin/api/*`) accepts the same key — `/openapi.json` lists the full surface.
 
 ## Engine pool
 
