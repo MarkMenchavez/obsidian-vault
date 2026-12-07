@@ -71,10 +71,12 @@
 
 | Property | Value |
 | --- | --- |
-| Client context limit | 131072 |
-| Client output limit | 16384 |
+| Client context limit | 65536 |
+| Client output limit | 8192 |
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported (no toggle or effort levels) |
 
 Used by OpenCode agents: `reviewer` and `debugger` (16 steps each).
+
+*The server allows 16384 max tokens and a 131072 context window; OpenCode caps client output at 8192 and client context at 65536.*
