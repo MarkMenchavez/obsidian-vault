@@ -1,5 +1,7 @@
 # Qwen3.6-35B-A3B-oQ4e-mtp
 
+*Used for fast AI work only — the smaller Thinking Budget and Limit Tool Result Tokens are intentional.*
+
 ## Basic Settings
 
 | Setting | Value |
@@ -27,7 +29,7 @@
 
 | Setting | Value |
 | --- | --- |
-| Lighning MTP | On |
+| Lightning MTP | On |
 | Adaptive max depth | Model default |
 | DFlash | Off |
 | VLM MTP | Off |

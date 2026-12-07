@@ -1,0 +1,23 @@
+# AGENT.md — guidance for AI agents working in this vault
+
+This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable, and committed with clear messages. See `README.md` for vault conventions.
+
+## Layout
+
+- `AI/` — one note per LLM model. The filename matches the model alias; the alias is the source of truth for both the filename and the `#` title.
+
+## Note format
+
+- Start with a single `#` heading equal to the model's alias, followed by `##` sections.
+- Present settings as `Setting | Value` tables. Keep values verbatim from the source app unless explicitly asked to change them.
+
+## Domain knowledge
+
+- `Qwen3.6-35B-A3B-oQ4e-mtp` intentionally uses a smaller Thinking Budget and Limit Tool Result Tokens than the other models — it is meant for fast AI work only. Do not "fix" this inconsistency.
+
+## Before committing
+
+- Lint must pass with 0 issues: `npx markdownlint-cli2 "**/*.md"`.
+- Never commit `.obsidian/workspace.json` or plugin `data.json` files (they are gitignored for a reason).
+- Binary attachments (images, PDFs, audio, video) are Git LFS-tracked via `.gitattributes`; make sure `git-lfs` is installed before staging them.
+- Do not rewrite git history or force-push unless explicitly asked.

@@ -27,7 +27,7 @@
 
 | Setting | Value |
 | --- | --- |
-| Lighning MTP | On |
+| Lightning MTP | On |
 | Adaptive max depth | Model default |
 | DFlash | Off |
 | VLM MTP | Off |
