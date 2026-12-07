@@ -15,6 +15,8 @@ The inference engine itself — API surface, health, engine pool — is document
 
 Source: oMLX `/admin/api/device-info`.
 
+The Mac is used as a laptop/desktop workstation, not a headless server: macOS, desktop apps, and a TryOmarchy VM (which runs this vault and the OpenCode environment — see [[OpenCode-Harness]]) share the 128 GB. oMLX's memory planning assumes a dedicated headless box — it requests 95% of RAM as GPU-wired memory — so its proposals do not account for the VM or interactive macOS use. Any memory budgeting (wired limit, engine-pool ceiling) must subtract the VM's allocation and macOS headroom first.
+
 ## Why the specs matter
 
 The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them determine the serving throughput.
