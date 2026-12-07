@@ -10,7 +10,7 @@
 | --- | --- |
 | Model Alias | Qwen4-35B-A3B-oQ8e-mtp |
 | Model Type | Autodetect |
-| TTL (Seconds) | 14400 |
+| TTL (Seconds) | Default (1800) |
 | Enable Thinking | On |
 
 ## Generation Defaults

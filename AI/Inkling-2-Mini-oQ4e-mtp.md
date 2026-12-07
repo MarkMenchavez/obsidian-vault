@@ -10,15 +10,15 @@
 | --- | --- |
 | Model Alias | Inkling-2-Mini-oQ4e-mtp |
 | Model Type | Autodetect |
-| TTL (Seconds) | 300 |
+| TTL (Seconds) | Default (1800) |
 | Enable Thinking | On |
 
 ## Generation Defaults
 
 | Setting            | Value   |
 | ------------------ | ------- |
-| Context Window     | 65536   |
-| Max Tokens         | 8192    |
+| Context Window     | 131072  |
+| Max Tokens         | 16384   |
 | Temperature        | 1       |
 | Top P              | Default |
 | Top K              | Default |
@@ -71,11 +71,11 @@
 
 | Property | Value |
 | --- | --- |
-| Client context limit | 65536 |
-| Client output limit | 8192 |
+| Client context limit | 131072 |
+| Client output limit | 16384 |
 | Tools | Yes |
 | Image input | Yes |
-| Reasoning | Supported (no toggle or effort levels) |
+| Reasoning | Supported (toggle; effort: low, medium, high) |
 | Default effort | low |
 
 Used by OpenCode agents: `reviewer`.

@@ -10,7 +10,7 @@
 | --- | --- |
 | Model Alias | Qwen3.8-Flash-Next-oQ6e-mtp |
 | Model Type | Autodetect |
-| TTL (Seconds) | 600 |
+| TTL (Seconds) | Default (1800) |
 | Enable Thinking | On |
 
 ## Generation Defaults

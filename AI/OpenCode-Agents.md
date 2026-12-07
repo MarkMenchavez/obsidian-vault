@@ -10,7 +10,7 @@ Reference for the agent personas used with the harness: who they are, what each 
 | build | Implementation engineer — writes, builds, tests | primary | Qwen4-35B-A3B (low) | — |
 | specialist | Escalation builder for complex requirements | primary | Qwen3.8-Flash-Next-oQ6e (xhigh) | — |
 | debugger | Defect isolation and root-cause analysis | primary | Qwen4-35B-A3B (high) | — |
-| reviewer | Independent code review and QA | primary | Inkling-2-Mini | — |
+| reviewer | Independent code review and QA | primary | Inkling-2-Mini (low) | — |
 | architect | Principal architect — structure, boundaries, decisions | primary | Qwen4-35B-A3B (high) | — |
 | scribe | Technical writer — docs, ADRs, agent context | primary | gemma-4-31B-it | — |
 | general | Research and multi-step work | subagent | Qwen3.6-35B-A3B (low) | 12 |

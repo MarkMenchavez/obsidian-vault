@@ -10,7 +10,7 @@
 | --- | --- |
 | Model Alias | gemma-4-31B-it-oQ8e-mtp |
 | Model Type | Autodetect |
-| TTL (Seconds) | 300 |
+| TTL (Seconds) | Default (1800) |
 | Enable Thinking | On |
 
 ## Generation Defaults

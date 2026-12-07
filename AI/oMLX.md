@@ -69,6 +69,8 @@ Sampling defaults:
 | `sampling.top_k` | `0` |
 | `sampling.repetition_penalty` | `1.0` — disabled |
 
+Per-model TTLs are unset on all seven served models, so each model's keep-warm window falls back to the global `idle_timeout.idle_timeout_seconds` (1800 s).
+
 `/health` additionally reports a `default_model` (`Qwen4-35B-A3B-oQ8e-mtp`, set via the oMLX GUI) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
 
 ## Engine pool
@@ -89,7 +91,7 @@ All seven models in this vault, with their server-side context lengths:
 - [[Qwen3.8-Flash-Next-oQ4e-mtp]] — 131072
 - [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] — 131072
 - [[gemma-4-31B-it-oQ8e-mtp]] — 131072
-- [[Inkling-2-Mini-oQ4e-mtp]] — 65536
+- [[Inkling-2-Mini-oQ4e-mtp]] — 131072
 
 ## How OpenCode connects
 
