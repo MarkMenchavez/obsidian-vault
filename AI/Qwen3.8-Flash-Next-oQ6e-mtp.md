@@ -20,7 +20,7 @@
 | --- | --- |
 | Native Context Window | 262144 |
 | Context Window | 131072 |
-| Max Tokens | 65536 |
+| Max Tokens | 32768 |
 | Temperature | 0.7 |
 | Top P | 0.95 |
 | Top K | 20 |
@@ -86,5 +86,3 @@
 | Default effort | medium |
 
 Used by OpenCode agents: `specialist` (xhigh).
-
-*The server allows 65536 max tokens; OpenCode caps client output at 32768.*
