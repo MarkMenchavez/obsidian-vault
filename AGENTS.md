@@ -4,6 +4,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 
 ## Layout
 
+- `Home.md` — vault index (the graph hub); keep its links current when notes are added, renamed, or removed.
 - `AI/` — one note per LLM model. The filename matches the model alias; the alias is the source of truth for both the filename and the `#` title.
 - `AI/OpenCode-Setup.md` — provider and agent-routing reference derived from the project's `opencode.json`; keep it in sync when models or agents change.
 - `AI/OpenCode-Agents.md` — agent persona reference (roles, guardrails, definition locations); the personas' charters live in `~/Projects/Playground/.opencode/agents/` — keep it in sync when those change.

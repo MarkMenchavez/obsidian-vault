@@ -60,6 +60,16 @@ Disk sizes are model-file sizes reported by oMLX (`/admin/api/oq/models`), verif
 
 Note: the admin API (`/admin/api/*`) accepts the same Bearer key as inference — `OMLX_API_KEY` grants admin access, not just model access.
 
+## Exposure and keys
+
+| Property | Value |
+| --- | --- |
+| Bind address | `0.0.0.0:8000` — every interface on the Mac |
+| Authentication | Single Bearer key (`OMLX_API_KEY`) |
+| Admin API | `/admin/api/*` accepts the same key as inference |
+
+Anyone on the LAN who obtains the key gets full admin control — model management, settings, stats, sub-keys — not just inference, and the OpenCode provider only needs the inference endpoints. oMLX supports sub-keys (`/admin/api/sub-keys`); issuing a restricted key for the VM and keeping the master key for admin use is the obvious hardening step. Status as of 2026-12-07: single key in use, hardening not done.
+
 ## Throughput snapshot
 
 From `/admin/api/stats`, 2026-12-07 (cumulative since server start):

@@ -18,6 +18,12 @@ Personal notes vault (Obsidian), synced to GitHub with the [Obsidian Git](https:
 
 ## New device setup
 
-1. Clone the vault: `git clone https://github.com/MarkMenchavez/obsidian-vault.git`
-2. Install `git-lfs`, then run `git lfs install` and `git lfs pull` inside the clone
-3. Open the folder as a vault in Obsidian and enable the Git community plugin
+1. **Vault:** clone into `~/Documents/obsidian-vault` (`git clone https://github.com/MarkMenchavez/obsidian-vault.git`). Install `git-lfs`, then run `git lfs install` and `git lfs pull` inside the clone.
+2. **Obsidian:** install Obsidian, open the folder as a vault, and enable the community plugins **Obsidian Git** and **OpenCode**. Both plugins' settings (`data.json`) are per-device and gitignored — reconfigure after enabling:
+    - Obsidian Git (reference values from the main machine): auto-backup after file change on a 10-minute interval, pull on boot, push enabled, commit message `vault backup: {{date}}`.
+    - OpenCode: terminal font **JetBrainsMono Nerd Font** plus the locale environment variables, in the plugin's settings.
+3. **Font:** `sudo pacman -S ttf-jetbrains-mono-nerd-basic` (Omarchy/Arch; provides JetBrainsMono Nerd Font).
+4. **OpenCode harness:** install the OpenCode CLI (main machine: pacman package `opencode`, v2.4.5-1). Clone the dotfiles repo and symlink `~/.config/opencode/opencode.json` and `~/.config/opencode/AGENTS.md` into it — see `AI/OpenCode-Harness.md` for the config layout.
+5. **Environment:** add `OMLX_BASE_URL` and `OMLX_API_KEY` exports to `~/.bashrc` (values from the oMLX admin UI on the Mac — see `AI/oMLX-Server.md`).
+6. **Font patch:** reapply the Obsidian 1.15.1 canvas font patch to `.obsidian/plugins/opencode/main.js` — four sites of `? "italic" : ""` → `? "italic" : "normal"`. See "Known local patches" in `AGENTS.md`.
+7. **Wayland flags (Linux):** put `--disable-gpu` and `--enable-wayland-ime` in `~/.config/obsidian/user-flags.conf`.
