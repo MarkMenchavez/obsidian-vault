@@ -46,17 +46,17 @@
 
 ## Advanced Settings
 
-| Setting | Value |
-| --- | --- |
-| Use external engine | Off |
-| Trust Remote Code | Off |
-| Thinking Budget | On 16384 |
-| GPU Power Limit | Off |
+| Setting                  | Value    |
+| ------------------------ | -------- |
+| Use external engine      | Off      |
+| Trust Remote Code        | Off      |
+| Thinking Budget          | On 16384 |
+| GPU Power Limit          | Off      |
 | Limit Tool Result Tokens | On 12288 |
-| Guided Grammar | Off |
-| Reasoning Parser | qwen_3 |
-| Chat Template Kwargs | None |
-| LoRA Adapter | None |
+| Guided Grammar           | Off      |
+| Reasoning Parser         | None     |
+| Chat Template Kwargs     | None     |
+| LoRA Adapter             | None     |
 
 ## Experimental Features
 
