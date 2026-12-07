@@ -5,7 +5,7 @@ Index of this vault — the hub of the graph.
 ## Setup and infrastructure
 
 - [[oMLX]] — inference engine: API surface, health, engine pool
-- [[oMLX-Server]] — the machine oMLX runs on (MacBook Pro M5 Max, 128 GB); model-selection history
+- [[oMLX-Server]] — the machine oMLX runs on (MacBook Pro M5 Max, 40-core GPU, 128 GB); model-selection history
 - [[OpenCode-Setup]] — provider configuration and agent routing
 - [[OpenCode-Agents]] — agent personas: roles, guardrails, charters
 - [[OpenCode-Harness]] — harness reference: config locations, versions, how it runs
