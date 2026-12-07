@@ -47,7 +47,7 @@
 | --- | --- |
 | SSD N-gram Offload | On |
 | MoE Expert Offload | On |
-| Resident Experts | 25% |
+| Resident Experts | 50% |
 | KV cache compression | On |
 | Format | Affine8 |
 
