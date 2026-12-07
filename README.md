@@ -6,7 +6,7 @@ Personal notes vault (Obsidian), synced to GitHub with the [Obsidian Git](https:
 
 | Path | Purpose |
 | --- | --- |
-| `AI/` | LLM model configuration references — one note per model, named after its model alias, plus `OpenCode-Setup.md` (provider and agent routing) and `OpenCode-Harness.md` (harness reference) |
+| `AI/` | LLM configuration references — one note per model (named after its model alias), plus `oMLX.md` (inference engine), `OpenCode-Setup.md` (provider and agent routing), and `OpenCode-Harness.md` (harness reference) |
 
 ## Conventions
 

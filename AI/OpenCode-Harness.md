@@ -4,7 +4,18 @@ Reference for the OpenCode agent harness on this machine: what it is, where its 
 
 ## What it is
 
-OpenCode is the agent harness that runs the model loop (prompt, tools, responses) against the locally served oMLX models. It is installed as a CLI at `/usr/bin/opencode` (v2.4.5 at time of writing) and also runs embedded in Obsidian via the OpenCode community plugin.
+OpenCode is the agent harness that runs the model loop (prompt, tools, responses) against the models served by [[oMLX]]. It is installed as a CLI at `/usr/bin/opencode` and also runs embedded in Obsidian via the OpenCode community plugin.
+
+## Versions
+
+| Component | Version | Verified |
+| --- | --- | --- |
+| OpenCode (harness CLI) | 2.4.5 | 2026-12-07 |
+| oMLX (inference engine) | 0.8.5 | 2026-12-07 |
+| Obsidian | 1.15.1 | 2026-12-07 |
+| OpenCode plugin (Obsidian) | 2.4.1 | 2026-12-07 |
+
+OpenCode reports its version via `opencode --version`; oMLX via `/openapi.json`; the plugin via its `manifest.json`. Update this table after any upgrade.
 
 ## Configuration layout
 
@@ -29,14 +40,15 @@ Edit the files at `~/.config/opencode/` — that is where the harness reads them
 ## How it runs
 
 - **CLI:** `opencode` in a terminal; `opencode run` for non-interactive use.
-- **Obsidian:** the OpenCode plugin (v2.4.1) with the terminal pane docked below the note. The embedded terminal needs a local font patch while Obsidian ships the buggy Electron canvas — see "Known local patches" in `AGENTS.md`.
+- **Obsidian:** the OpenCode plugin with the terminal pane docked below the note. The embedded terminal needs a local font patch while Obsidian ships the buggy Electron canvas — see "Known local patches" in `AGENTS.md`.
 
 ## Session behavior
 
-- Auto-compaction kicks in at a 15% buffer (harness config; details in `OpenCode-Setup.md`).
+- Auto-compaction kicks in at a 15% buffer (harness config; details in [[OpenCode-Setup]]).
 - Edits to this vault are continuously backed up by the Obsidian Git auto commit-and-sync, so harness changes to notes are not lost.
 
 ## Related notes
 
 - [[OpenCode-Setup]] — provider, global settings, and the agent routing table
+- [[oMLX]] — the inference engine serving the models, its API, and engine-pool stats
 - Model notes (`Qwen4-35B-A3B-oQ8e-mtp.md` and siblings) — server-side settings per model; linked from [[OpenCode-Setup]]

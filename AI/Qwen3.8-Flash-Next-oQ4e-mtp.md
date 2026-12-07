@@ -1,6 +1,7 @@
 # Qwen3.8-Flash-Next-oQ4e-mtp
 
 *Spare quantization of Qwen3.8-Flash-Next — defined in the provider but no agent routes to it.*
+*Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
 

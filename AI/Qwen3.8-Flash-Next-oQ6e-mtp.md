@@ -1,6 +1,7 @@
 # Qwen3.8-Flash-Next-oQ6e-mtp
 
 *The `specialist` agent's model — runs at xhigh reasoning with a 16-step budget.*
+*Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
 

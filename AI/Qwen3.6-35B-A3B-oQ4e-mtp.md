@@ -2,6 +2,7 @@
 
 *The fast-work model — handles `general`, `explore`, and the background agents (`title`, `summary`, `compaction`).*
 *Used for fast AI work only — the smaller Thinking Budget and Limit Tool Result Tokens are intentional.*
+*Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
 

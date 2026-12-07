@@ -6,7 +6,8 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 
 - `AI/` — one note per LLM model. The filename matches the model alias; the alias is the source of truth for both the filename and the `#` title.
 - `AI/OpenCode-Setup.md` — provider and agent-routing reference derived from the project's `opencode.json`; keep it in sync when models or agents change.
-- `AI/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change.
+- `AI/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change. Its Versions table records OpenCode, oMLX, Obsidian, and plugin versions — update after upgrades.
+- `AI/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool snapshot current.
 
 ## Note format
 
