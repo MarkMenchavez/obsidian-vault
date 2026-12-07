@@ -20,6 +20,3 @@ Open questions and follow-ups for the vault and the OpenCode setup. Check items 
 - [ ] **Evaluate Qwen3.6's server max tokens (16384).** `compaction` and `summary` summarize sessions up to 131k context on Qwen3.6; a 16384-token output cap may truncate. Raising max tokens does not affect the KV cache (unlike raising the context window), so the native-context concern does not apply. Context: [[Qwen3.6-35B-A3B-oQ4e-mtp]].
 
 - [ ] **Evaluate enabling chunked prefill on oMLX.** `scheduler.chunked_prefill` is currently `false`; enabling it may speed up long prefills (relevant at Qwen4's 262k window). Test before/after. Context: [[oMLX]].
-
-- [ ] **Align oMLX's configured default model with the harness default (Qwen4-35B-A3B-oQ8e-mtp).** oMLX reports Qwen3.6-35B-A3B-oQ4e-mtp as its configured default (`/health`), but with `model_fallback` off it is never routed to — OpenCode names its model explicitly, so the mismatch has no effect on API inference. Decide whether to align oMLX's default anyway (e.g. for the oMLX app UI); the admin API exposes no field for it (see findings below). Context: [[oMLX]], [[OpenCode-Setup]].
-  - Research findings: no admin API field exposes or sets the server default model — it is absent from `/admin/api/global-settings` and `/admin/api/server-info`; only `/health` reports it. Changing it likely requires the oMLX app UI.

@@ -69,7 +69,7 @@ Sampling defaults:
 | `sampling.top_k` | `0` |
 | `sampling.repetition_penalty` | `1.0` — disabled |
 
-`/health` additionally reports a `default_model` (`Qwen3.6-35B-A3B-oQ4e-mtp`) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
+`/health` additionally reports a `default_model` (`Qwen4-35B-A3B-oQ8e-mtp`, set via the oMLX GUI) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
 
 ## Engine pool
 
