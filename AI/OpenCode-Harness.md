@@ -17,7 +17,7 @@ OpenCode is the agent harness that runs the model loop (prompt, tools, responses
 | CLI preferences | `~/.config/opencode/cli.json` | Theme (local only) |
 | Server auth | `~/.config/opencode/service.json` | Local server password — redacted, never commit |
 
-Edit the files at `~/.config/opencode/` — that is where the harness reads them. `opencode.json` and `AGENTS.md` are symlinks into a dotfiles repo (so edits are version-controlled), while `cli.json` and `service.json` are plain local files. Leftover broken symlinks under the old `~/Projects/.config/opencode/` were removed on 2026-12-07.
+Edit the files at `~/.config/opencode/` — that is where the harness reads them. `opencode.json` and `AGENTS.md` are symlinks into a dotfiles repo (so edits are version-controlled), while `cli.json` and `service.json` are plain local files.
 
 ## Environment
 
