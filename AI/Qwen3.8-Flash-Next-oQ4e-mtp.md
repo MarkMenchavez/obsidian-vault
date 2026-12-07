@@ -21,7 +21,7 @@
 | Native Context Window | 262144 |
 | Context Window | 131072 |
 | Max Tokens | 32768 |
-| Temperature | 1 |
+| Temperature | 0.7 |
 | Top P | 0.95 |
 | Top K | 20 |
 | Min P | Default |
