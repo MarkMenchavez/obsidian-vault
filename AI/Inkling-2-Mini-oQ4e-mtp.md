@@ -60,3 +60,15 @@
 | --- | --- |
 | LoopCD | Off |
 | SpecPrefill | Off |
+
+## OpenCode
+
+| Property | Value |
+| --- | --- |
+| Client context limit | 131072 |
+| Client output limit | 16384 |
+| Tools | Yes |
+| Image input | Yes |
+| Reasoning | Supported (no toggle or effort levels) |
+
+Used by OpenCode agents: `reviewer` and `debugger` (16 steps each).

@@ -65,3 +65,17 @@
 | Qwen ANE Prompt Processing | Off |
 | Tune ANE Split | None |
 | SpecPrefill | Off |
+
+## OpenCode
+
+| Property | Value |
+| --- | --- |
+| Client context limit | 131072 |
+| Client output limit | 16384 |
+| Tools | Yes |
+| Image input | Yes |
+| Reasoning | Supported, toggleable |
+| Effort levels | low, medium, high |
+| Default effort | low |
+
+Used by OpenCode agents: `general` and `explore` (low, 12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps) — the latter three with reasoning turned off.

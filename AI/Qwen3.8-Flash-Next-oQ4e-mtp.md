@@ -64,3 +64,19 @@
 | Setting | Value |
 | --- | --- |
 | SpecPrefill | Off |
+
+## OpenCode
+
+| Property | Value |
+| --- | --- |
+| Client context limit | 131072 |
+| Client output limit | 32768 |
+| Tools | Yes |
+| Image input | Yes |
+| Reasoning | Supported, toggleable |
+| Effort levels | low, medium, xhigh |
+| Default effort | — |
+
+Used by OpenCode agents: none — defined in the provider but no agent routes to it.
+
+*The server allows 65536 max tokens; OpenCode caps client output at 32768.*

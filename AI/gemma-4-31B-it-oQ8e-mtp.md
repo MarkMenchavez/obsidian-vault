@@ -58,3 +58,16 @@
 | Setting | Value |
 | --- | --- |
 | SpecPrefill | Off |
+
+## OpenCode
+
+| Property | Value |
+| --- | --- |
+| Client context limit | 131072 |
+| Client output limit | 32768 |
+| Tools | Yes |
+| Image input | Yes |
+| Reasoning | Supported, toggleable |
+| Effort levels | — |
+
+Used by OpenCode agents: `scribe`.

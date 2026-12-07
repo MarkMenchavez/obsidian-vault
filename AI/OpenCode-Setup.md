@@ -1,0 +1,47 @@
+# OpenCode Setup
+
+How the `omlx` provider and agent routing are wired in the project's `opencode.json`. This is the source of truth for which agent uses which model; per-model server-side settings live in the sibling notes.
+
+## Provider
+
+| Property | Value |
+| --- | --- |
+| Package | `@opencode/ai/providers/openai-compatible` |
+| Name | oMLX |
+| Base URL | `{env:OMLX_BASE_URL}` |
+| API key | `{env:OMLX_API_KEY}` |
+| Timeouts | request 900 s, header 300 s, chunk 300 s |
+| Reasoning field | `reasoning_content` |
+| Prompt cache key | Supported |
+
+## Global settings
+
+| Property | Value |
+| --- | --- |
+| Default model | Qwen4-35B-A3B-oQ8e-mtp |
+| Updates | Disabled |
+| Compaction | Auto, 15% buffer |
+
+## Agent routing
+
+| Agent | Model | Effort | Steps | Notes |
+| --- | --- | --- | --- | --- |
+| (default) | Qwen4-35B-A3B-oQ8e-mtp | — | — | Top-level `model` |
+| plan | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
+| build | Qwen4-35B-A3B-oQ8e-mtp | low | — | |
+| architect | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
+| general | Qwen3.6-35B-A3B-oQ4e-mtp | low | 12 | |
+| explore | Qwen3.6-35B-A3B-oQ4e-mtp | low | 12 | |
+| title | Qwen3.6-35B-A3B-oQ4e-mtp | — | 2 | Reasoning off |
+| summary | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off |
+| compaction | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off |
+| specialist | Qwen3.8-Flash-Next-oQ6e-mtp | xhigh | 16 | |
+| reviewer | Inkling-2-Mini-oQ4e-mtp | — | 16 | |
+| debugger | Inkling-2-Mini-oQ4e-mtp | — | 16 | |
+| scribe | gemma-4-31B-it-oQ8e-mtp | — | — | |
+
+## Notes
+
+- Qwen3.8-Flash-Next `oQ3.5e` and `oQ4e` are defined in the provider but no agent routes to them.
+- Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort; "Reasoning off" means `reasoning_effort: none` in the agent request.
+- Client output limits per model are listed in each model note's OpenCode section; where they differ from the server's max tokens, the note calls it out.
