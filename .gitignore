@@ -1,0 +1,15 @@
+# --- Obsidian ---
+# Volatile UI state: rewritten on every session, causes merge conflicts
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Plugin settings: some plugins store API keys/tokens here
+.obsidian/plugins/*/data.json
+
+# Junk
+.obsidian/cache
+.trash/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
