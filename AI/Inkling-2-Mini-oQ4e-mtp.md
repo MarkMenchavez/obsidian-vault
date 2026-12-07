@@ -15,17 +15,17 @@
 
 ## Generation Defaults
 
-| Setting | Value |
-| --- | --- |
-| Context Window | 131072 |
-| Max Tokens | 16384 |
-| Temperature | 1 |
-| Top P | Default |
-| Top K | Default |
-| Min P | Default |
+| Setting            | Value   |
+| ------------------ | ------- |
+| Context Window     | 65536   |
+| Max Tokens         | 8192    |
+| Temperature        | 1       |
+| Top P              | Default |
+| Top K              | Default |
+| Min P              | Default |
 | Repetition Penalty | Default |
-| Presence Penalty | Default |
-| Force Sampling | Off |
+| Presence Penalty   | Default |
+| Force Sampling     | Off     |
 
 ## Acceleration
 
@@ -79,5 +79,3 @@
 | Default effort | low |
 
 Used by OpenCode agents: `reviewer` and `debugger` (16 steps each).
-
-*The server allows 16384 max tokens and a 131072 context window; OpenCode caps client output at 8192 and client context at 65536.*

@@ -89,7 +89,7 @@ All seven models in this vault, with their server-side context lengths:
 - [[Qwen3.8-Flash-Next-oQ4e-mtp]] — 131072
 - [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] — 131072
 - [[gemma-4-31B-it-oQ8e-mtp]] — 131072
-- [[Inkling-2-Mini-oQ4e-mtp]] — 131072
+- [[Inkling-2-Mini-oQ4e-mtp]] — 65536
 
 ## How OpenCode connects
 
