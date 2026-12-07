@@ -9,7 +9,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 - `AI/OpenCode-Setup.md` — provider and agent-routing reference derived from the project's `opencode.json`; keep it in sync when models or agents change.
 - `AI/OpenCode-Agents.md` — agent persona reference (roles, guardrails, definition locations); the personas' charters live in `~/Projects/Playground/.opencode/agents/` — keep it in sync when those change.
 - `AI/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change. Its Versions table records OpenCode, oMLX, Obsidian, and plugin versions — update after upgrades.
-- `AI/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool snapshot current.
+- `AI/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool details current.
 - `AI/oMLX-Server.md` — the machine oMLX runs on (MacBook Pro M5 Max, 40-core GPU, 128 GB) and how its specs justify the model selection and quantization; update it if the hardware or deployment change. Do not record private LAN addresses, hostnames, or network topology in vault notes — specs only.
 - `TODO.md` — open questions and follow-ups as `- [ ]` checkbox tasks. Add items here when research or decisions are pending; check them off (or move the resolution into the relevant note) when done.
 
@@ -18,6 +18,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 - Start with a single `#` heading equal to the model's alias, followed by `##` sections.
 - Model notes open with a one-line italic description of the model's role (e.g. which agents use it) right under the heading.
 - Present settings as `Setting | Value` tables. Keep values verbatim from the source app unless explicitly asked to change them.
+- Do not document frequently-changing values (runtime stats, cumulative counters, current state) or the dates they were captured; point at the live source (API endpoint, admin UI) instead.
 
 ## Domain knowledge
 

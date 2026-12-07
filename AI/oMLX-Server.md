@@ -17,7 +17,7 @@ Source: oMLX `/admin/api/device-info`.
 
 ## Why the specs matter
 
-The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them produce the throughput in the snapshot below.
+The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them determine the serving throughput.
 
 ## Model selection
 
@@ -35,7 +35,7 @@ Both HF-trending picks also appear in oMLX's popular list (`/admin/api/hf/recomm
 
 ### The `iogpu.wired_limit_mb` factor
 
-oMLX recommends increasing `iogpu.wired_limit_mb`; as of 2026-12-07 that has not been done (tracked in [[TODO]]). The setting changes what oMLX proposes:
+oMLX recommends increasing `iogpu.wired_limit_mb`; that has not been done (tracked in [[TODO]]). The setting changes what oMLX proposes:
 
 | Wired limit | Best-match quant | On disk | Effect |
 | --- | --- | --- | --- |
@@ -68,16 +68,4 @@ Note: the admin API (`/admin/api/*`) accepts the same Bearer key as inference �
 | Authentication | Single Bearer key (`OMLX_API_KEY`) |
 | Admin API | `/admin/api/*` accepts the same key as inference |
 
-Anyone on the LAN who obtains the key gets full admin control — model management, settings, stats, sub-keys — not just inference, and the OpenCode provider only needs the inference endpoints. oMLX supports sub-keys (`/admin/api/sub-keys`); issuing a restricted key for OpenCode and keeping the master key for admin use is the obvious hardening step. Status as of 2026-12-07: single key in use, hardening not done.
-
-## Throughput snapshot
-
-From `/admin/api/stats`, 2026-12-07 (cumulative since server start):
-
-| Property | Value |
-| --- | --- |
-| Average prefill | 1892.3 tokens/s |
-| Average generation | 80.1 tokens/s |
-| Cache efficiency | 93.6% |
-| Total requests | 1080 |
-| Total tokens served | 93827321 |
+Anyone on the LAN who obtains the key gets full admin control — model management, settings, stats, sub-keys — not just inference, and the OpenCode provider only needs the inference endpoints. oMLX supports sub-keys (`/admin/api/sub-keys`); issuing a restricted key for OpenCode and keeping the master key for admin use is the obvious hardening step. Status: single key in use, hardening not done.

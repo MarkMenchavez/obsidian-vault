@@ -26,14 +26,11 @@ Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `
 
 ## Engine pool
 
-Snapshot from `/health` on 2026-12-07:
+From `/health`:
 
 | Property | Value |
 | --- | --- |
-| Models available | 7 |
-| Models loaded | 2 |
 | Memory ceiling | 116694392912 bytes (~108.7 GiB) |
-| Current model memory | 88397346707 bytes (~82.3 GiB) |
 | Server default model | Qwen3.6-35B-A3B-oQ4e-mtp |
 
 ## Served models
