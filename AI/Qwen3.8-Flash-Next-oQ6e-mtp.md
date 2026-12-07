@@ -21,7 +21,7 @@
 | Native Context Window | 262144 |
 | Context Window | 131072 |
 | Max Tokens | 65536 |
-| Temperature | 1 |
+| Temperature | 0.7 |
 | Top P | 0.95 |
 | Top K | 20 |
 | Min P | Default |
@@ -57,9 +57,9 @@
 | --- | --- |
 | Use external engine | Off |
 | Trust Remote Code | Off |
-| Thinking Budget | On 16384 |
+| Thinking Budget | On 24576 |
 | GPU Power Limit | Off |
-| Limit Tool Result Tokens | On 12288 |
+| Limit Tool Result Tokens | On 16384 |
 | Guided Grammar | Off |
 | Reasoning Parser | qwen_3 |
 | Chat Template Kwargs | None |
@@ -82,8 +82,8 @@
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported, toggleable |
-| Effort levels | low, medium, xhigh |
-| Default effort | — |
+| Effort levels | low, medium, high, xhigh |
+| Default effort | medium |
 
 Used by OpenCode agents: `specialist` (xhigh).
 
