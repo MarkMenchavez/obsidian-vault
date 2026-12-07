@@ -1,6 +1,6 @@
 # Qwen3.8-Flash-Next-oQ6e-mtp
 
-*The `specialist` agent's model — runs at xhigh reasoning with a 16-step budget.*
+*The `specialist` agent's model — runs at xhigh reasoning.*
 *The Qwen3.8-Flash-Next family is oMLX's "best match" recommendation for this hardware; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
@@ -83,6 +83,6 @@
 | Effort levels | low, medium, xhigh |
 | Default effort | — |
 
-Used by OpenCode agents: `specialist` (xhigh, 16 steps).
+Used by OpenCode agents: `specialist` (xhigh).
 
 *The server allows 65536 max tokens; OpenCode caps client output at 32768.*

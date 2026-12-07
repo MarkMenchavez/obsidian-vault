@@ -8,9 +8,9 @@ Reference for the agent personas used with the harness: who they are, what each 
 | --- | --- | --- | --- | --- |
 | plan | Technical planner — analysis and incremental plans | primary | Qwen4-35B-A3B (high) | — |
 | build | Implementation engineer — writes, builds, tests | primary | Qwen4-35B-A3B (low) | — |
-| specialist | Escalation builder for complex requirements | primary | Qwen3.8-Flash-Next-oQ6e (xhigh) | 16 |
-| debugger | Defect isolation and root-cause analysis | primary | Inkling-2-Mini | 16 |
-| reviewer | Independent code review and QA | primary | Inkling-2-Mini | 16 |
+| specialist | Escalation builder for complex requirements | primary | Qwen3.8-Flash-Next-oQ6e (xhigh) | — |
+| debugger | Defect isolation and root-cause analysis | primary | Inkling-2-Mini | — |
+| reviewer | Independent code review and QA | primary | Inkling-2-Mini | — |
 | architect | Principal architect — structure, boundaries, decisions | primary | Qwen4-35B-A3B (high) | — |
 | scribe | Technical writer — docs, ADRs, agent context | primary | gemma-4-31B-it | — |
 | general | Research and multi-step work | subagent | Qwen3.6-35B-A3B (low) | 12 |
@@ -21,7 +21,7 @@ Reference for the agent personas used with the harness: who they are, what each 
 
 ## Persona details
 
-The seven primary personas carry full charters (system prompt, description, permissions) in the Playground project; the global config only pins their model and steps.
+The seven primary personas carry full charters (system prompt, description, permissions) in the Playground project; the global config only pins their model.
 
 ### plan
 
@@ -33,7 +33,7 @@ Senior .NET 10 implementation engineer. Writes, builds, and tests code within ap
 
 ### specialist
 
-Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 16 steps globally, 50 in Playground. It is invoked only when Qwen4 cannot do the job — a fallback, not a daily driver; that rationale is why it stays on Qwen3.8-Flash-Next-oQ6e despite the slower serving path (MoE expert + SSD offload).
+Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 50 steps in Playground; the global config no longer pins a step budget. It is invoked only when Qwen4 cannot do the job — a fallback, not a daily driver; that rationale is why it stays on Qwen3.8-Flash-Next-oQ6e despite the slower serving path (MoE expert + SSD offload).
 
 ### debugger
 
@@ -41,7 +41,7 @@ Senior .NET 10 debugging and root-cause analysis engineer. Isolates defects, rep
 
 ### reviewer
 
-Independent code reviewer and QA specialist. Assesses completed implementations only — the output of `build`, `specialist`, or `debugger` — for correctness, security, performance, tests, and convention compliance. Read-only except `TODO.md`; git inspection and `dotnet build`/`test` allowed, other shell commands ask. 16 steps globally, 50 in Playground.
+Independent code reviewer and QA specialist. Assesses completed implementations only — the output of `build`, `specialist`, or `debugger` — for correctness, security, performance, tests, and convention compliance. Read-only except `TODO.md`; git inspection and `dotnet build`/`test` allowed, other shell commands ask. 50 steps in Playground; the global config no longer pins a step budget.
 
 ### architect
 
@@ -65,4 +65,4 @@ Technical writer and documentation specialist. Simplifies, reviews, and maintain
 | Persona prompts, descriptions, permissions | `~/Projects/Playground/.opencode/agents/*.md` |
 | Built-in agent behavior | OpenCode itself |
 
-Project agent files merge over the global config and win on conflicts — hence the 50-step Playground override for `reviewer` and `specialist`. Outside Playground the five custom personas have no charter: they exist as model/step presets with OpenCode's default agent behavior. The 16-vs-50 discrepancy is unresolved; the ideal setup is under research (tracked in [[TODO]]).
+Project agent files merge over the global config and win on conflicts — the 50-step Playground charters for `reviewer` and `specialist` now stand alone, since the global config's competing 16-step pins were removed. Outside Playground the five custom personas have no charter: they exist as model presets with OpenCode's default agent behavior and its default step limit.

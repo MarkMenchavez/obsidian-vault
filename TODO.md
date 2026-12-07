@@ -2,8 +2,6 @@
 
 Open questions and follow-ups for the vault and the OpenCode setup. Check items off when resolved; remove or move resolved items into the relevant note.
 
-- [ ] **Research the ideal step budgets for the `reviewer` and `specialist` agents.** The global config caps both at 16 steps, but their Playground charters set 50 (project files win on merge, so they run at 50 in Playground and 16 elsewhere). Research what step budget actually suits each role — review passes vs. escalation builds — and make the global config and the charters agree. Context: [[OpenCode-Agents]].
-
 - [ ] **Evaluate raising `iogpu.wired_limit_mb` on the oMLX host.** oMLX recommends it; not done yet. Raising it flips oMLX's best-match recommendation from Qwen3.8-Flash-Next oQ3.5e (90.7 GB) to oQ4e (100.3 GB) and unlocks bigger models — oMLX lists oQ6e (140.9 GB) as available, though oQ6e already runs fine without the raise. Research the right value and the trade-offs before changing it. Context: [[oMLX-Server]].
   - Research findings: macOS caps GPU-wired memory at roughly 66–75% of unified memory by default. oMLX warns at startup when the limit is unset, and unset limits have been reported to cause first-token stalls after idle (jundot/omlx issues #5516 and #4040).
   - Changing it: `sudo sysctl iogpu.wired_limit_mb=<MiB>` on the Mac — **not persistent across reboots**; a LaunchDaemon is needed to make it stick. oMLX's admin UI enforces a 95% safety threshold; on a 128 GiB machine the highest realizable value under it is 124518 MiB (jundot/omlx issue #2800).
@@ -17,7 +15,7 @@ Open questions and follow-ups for the vault and the OpenCode setup. Check items 
 
 - [ ] **Raise TTLs for the working-set models.** gemma (300 s) and Inkling-2-Mini (300 s) — and possibly Qwen3.8-Flash-Next (600 s) — reload from disk after every build/review gap; consider 14400 s like Qwen4/Qwen3.6. Check engine-pool headroom first (two models loaded ≈ 83.6 GB of the ~116.8 GB ceiling); interacts with the `iogpu.wired_limit_mb` item above. Context: model notes, [[oMLX]].
 
-- [ ] **Reassign the `debugger` agent to Qwen4-35B-A3B at high effort.** Root-cause analysis on Inkling-2-Mini (smallest model, 16-step cap, 16384 output limit) may be underpowered; Qwen4 oQ8e is fully resident (57.8 GB). Evaluate and update the routing in `opencode.json`. Context: [[OpenCode-Setup]], [[OpenCode-Agents]].
+- [ ] **Reassign the `debugger` agent to Qwen4-35B-A3B at high effort.** Root-cause analysis on Inkling-2-Mini (smallest model, 8192-token output limit) may be underpowered; Qwen4 oQ8e is fully resident (57.8 GB). Evaluate and update the routing in `opencode.json`. Context: [[OpenCode-Setup]], [[OpenCode-Agents]].
 
 - [ ] **Configure client output limits per model.** Qwen4 and Qwen3.8-Flash-Next allow 65536 server-side but OpenCode caps output at 32768; decide the limits deliberately (especially for xhigh runs, where the 16384 thinking budget counts toward the output) and align `opencode.json` with the model notes. Context: [[OpenCode-Setup]], model notes.
 
