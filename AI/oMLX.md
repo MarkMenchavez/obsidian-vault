@@ -81,6 +81,20 @@ From `/health`:
 | --- | --- |
 | Memory ceiling | 116694392912 bytes (~108.7 GiB) |
 
+## Model pinning
+
+oMLX keeps pinned models resident in the engine pool, past the keep-warm window. Pinning is a per-model setting (`is_pinned`, set in the admin panel, reported by `/admin/api/models`) and is orthogonal to TTLs — per-model TTLs remain unset, so the global 1800 s window still applies to unpinned models. Three models are pinned:
+
+| Model | Size | Routed to |
+| --- | --- | --- |
+| Qwen4-35B-A3B-oQ8e-mtp | 58.01 GB (actual) | default, `plan`, `build`, `architect`, `debugger` |
+| Qwen3.6-35B-A3B-oQ4e-mtp | 21.20 GB (actual) | `general`, `explore`, `title`, `summary`, `compaction` |
+| Inkling-2-Mini-oQ4e-mtp | 16.47 GB (estimated) | `reviewer` |
+
+The other four served models are not pinned. Sizes are as reported by `/admin/api/models`; Inkling's is an estimate because it has not been loaded yet.
+
+Budget note: the three pinned models total ~95.7 GB against the ~108.7 GiB (~116.7 GB) pool ceiling, leaving ~21 GB of headroom — less than gemma-4-31B's 33.93 GB estimated size. How `scribe` behaves in that state is unverified; tracked in [[TODO]].
+
 ## Served models
 
 All seven models in this vault, with their server-side context lengths:

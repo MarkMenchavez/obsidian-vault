@@ -11,6 +11,7 @@
 | Model Alias | gemma-4-31B-it-oQ8e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
+| Pinned | Off |
 | Enable Thinking | On |
 
 ## Generation Defaults

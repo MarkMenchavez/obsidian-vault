@@ -11,3 +11,5 @@ Open questions and follow-ups for the vault and the OpenCode setup. Check items 
 - [ ] **Evaluate Qwen3.6's server max tokens (16384).** `compaction` and `summary` summarize sessions up to 131k context on Qwen3.6; a 16384-token output cap may truncate. Raising max tokens does not affect the KV cache (unlike raising the context window), so the native-context concern does not apply. Context: [[Qwen3.6-35B-A3B-oQ4e-mtp]].
 
 - [ ] **Evaluate enabling chunked prefill on oMLX.** `scheduler.chunked_prefill` is currently `false`; enabling it may speed up long prefills (relevant at Qwen4's 262k window). Test before/after. Context: [[oMLX]].
+
+- [ ] **Verify `scribe` (gemma) loads with the pinned models resident.** The three pinned models total ~95.7 GB, leaving ~21 GB of the ~108.7 GiB engine pool — under gemma-4-31B's 33.93 GB estimated size. Test a scribe run while Qwen4, Qwen3.6, and Inkling are resident; if oMLX cannot load gemma alongside the pins, decide between accepting slower scribe starts and unpinning Inkling. Context: [[oMLX]].

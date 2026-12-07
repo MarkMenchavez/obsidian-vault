@@ -12,6 +12,7 @@
 | Model Alias | Qwen3.6-35B-A3B-oQ4e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
+| Pinned | On |
 | Enable Thinking | On |
 
 ## Generation Defaults
