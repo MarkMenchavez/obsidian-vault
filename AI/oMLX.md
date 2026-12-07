@@ -26,6 +26,19 @@ The version is reported only via `/openapi.json` (the `info.version` field); the
 
 Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables. The admin API (`/admin/api/*`) accepts the same key — `/openapi.json` lists the full surface.
 
+## Global settings
+
+Live source: `/admin/api/global-settings` (the full config is served there). Notable settings:
+
+| Setting | Value |
+| --- | --- |
+| `model.model_fallback` | `false` — a request for a model that is not available is rejected instead of being routed to the default model |
+| `scheduler.max_concurrent_requests` | `8` |
+| `memory.prefill_memory_guard` | `true` — on, tier `aggressive` (`memory_guard_tier`) |
+| `idle_timeout.idle_timeout_seconds` | `1800` |
+
+`/health` additionally reports a `default_model` (`Qwen3.6-35B-A3B-oQ4e-mtp`) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
+
 ## Engine pool
 
 From `/health`:
@@ -33,7 +46,6 @@ From `/health`:
 | Property | Value |
 | --- | --- |
 | Memory ceiling | 116694392912 bytes (~108.7 GiB) |
-| Server default model | Qwen3.6-35B-A3B-oQ4e-mtp |
 
 ## Served models
 
