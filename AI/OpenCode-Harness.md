@@ -39,7 +39,6 @@ Edit the files at `~/.config/opencode/` — that is where the harness reads them
 
 ## How it runs
 
-- **Host:** this environment — the vault, Obsidian, and the CLI — runs inside a TryOmarchy VM on the oMLX host Mac; `OMLX_BASE_URL` points at the oMLX server running on that host.
 - **CLI:** `opencode` in a terminal; `opencode run` for non-interactive use.
 - **Obsidian:** the OpenCode plugin with the terminal pane docked below the note. The embedded terminal needs a local font patch while Obsidian ships the buggy Electron canvas — see "Known local patches" in `AGENTS.md`.
 

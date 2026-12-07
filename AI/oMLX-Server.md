@@ -15,7 +15,7 @@ The inference engine itself — API surface, health, engine pool — is document
 
 Source: oMLX `/admin/api/device-info`.
 
-The Mac is used as a laptop/desktop workstation, not a headless server: macOS, desktop apps, and a TryOmarchy VM (which runs this vault and the OpenCode environment — see [[OpenCode-Harness]]) share the 128 GB. oMLX's memory planning assumes a dedicated headless box — it requests 95% of RAM as GPU-wired memory — so its proposals do not account for the VM or interactive macOS use. Any memory budgeting (wired limit, engine-pool ceiling) must subtract the VM's allocation and macOS headroom first.
+The Mac is used as a laptop/desktop workstation, not a headless server: macOS and desktop apps share the 128 GB. oMLX's memory planning assumes a dedicated headless box — it requests 95% of RAM as GPU-wired memory — so its proposals do not account for interactive use. Any memory budgeting (wired limit, engine-pool ceiling) must leave headroom for macOS and other host workloads first.
 
 ## Why the specs matter
 
