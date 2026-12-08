@@ -12,13 +12,13 @@ Index of this vault — the hub of the graph.
 
 ## Models
 
-- [[Qwen4-35B-A3B-oQ8e-mtp]] — default model and main workhorse
 - [[Qwen3.6-35B-A3B-oQ4e-mtp]] — fast-work model
+- [[Qwen4-35B-A3B-oQ8e-mtp]] — default model and main workhorse
+- [[Inkling-2-Mini-oQ4e-mtp]] — reviewer agent
+- [[gemma-4-31B-it-oQ8e-mtp]] — scribe agent
 - [[Qwen3.8-Flash-Next-oQ6e-mtp]] — specialist agent
 - [[Qwen3.8-Flash-Next-oQ4e-mtp]] — spare quant (oMLX best match at a raised wired limit)
 - [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] — spare quant (oMLX best match at the default wired limit)
-- [[gemma-4-31B-it-oQ8e-mtp]] — scribe agent
-- [[Inkling-2-Mini-oQ4e-mtp]] — reviewer agent
 
 ## Follow-ups
 

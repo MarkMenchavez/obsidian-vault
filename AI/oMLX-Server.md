@@ -27,11 +27,11 @@ Most of the served models came from two sources: oMLX's hardware recommendations
 
 | Selection source | Model |
 | --- | --- |
-| oMLX — best match | Qwen3.8-Flash-Next |
-| oMLX — smarter, but slower | gemma-4-31B-it |
 | oMLX — faster, but less capable | Qwen3.6-35B-A3B |
 | HF trending | Qwen4-35B-A3B (oQ8e quant, 57.8 GB) |
 | HF trending | Inkling-2-Mini (oQ4e quant, 15.7 GB) |
+| oMLX — smarter, but slower | gemma-4-31B-it |
+| oMLX — best match | Qwen3.8-Flash-Next |
 
 Both HF-trending picks also appear in oMLX's popular list (`/admin/api/hf/recommended`): the Qwen4-35B-A3B family tops the trending chart — its oQ4e quant leads with 66.4k downloads, the oQ8e quant selected here has 13.3k — and Inkling-2-Mini-oQ4e-mtp follows with 64.8k downloads and 98 likes.
 

@@ -62,11 +62,11 @@ Each model's client `effort` list in `opencode.json` matches the model's real la
 
 | Model | Real levels | Client list |
 | --- | --- | --- |
-| Qwen4 | off, low, high, xhigh (template rejects `medium`) | off, low, high, xhigh |
-| Qwen3.8 ×3 | template ladder: off, low, medium, xhigh (oMLX maps anything else, e.g. `high` ≈ `xhigh` — it does not raise) | off, low, medium, xhigh |
 | Qwen3.6 | binary thinking on/off, no effort levels | toggle only |
-| gemma | binary thinking on/off, no effort levels | toggle only |
+| Qwen4 | off, low, high, xhigh (template rejects `medium`) | off, low, high, xhigh |
 | Inkling | model card: none, minimal, low, medium, high, xhigh, max (numeric 0.0–0.99, model default high); oMLX official: low→max | low, medium, high, xhigh, max — `none`/`minimal` removed, see Notes |
+| gemma | binary thinking on/off, no effort levels | toggle only |
+| Qwen3.8 ×3 | template ladder: off, low, medium, xhigh (oMLX maps anything else, e.g. `high` ≈ `xhigh` — it does not raise) | off, low, medium, xhigh |
 
 ## Notes
 

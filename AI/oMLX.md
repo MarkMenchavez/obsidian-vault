@@ -99,13 +99,13 @@ All seven models in this vault, with their native and server-side context length
 
 | Model | Native context | Served context |
 | --- | --- | --- |
-| [[Qwen4-35B-A3B-oQ8e-mtp]] | 1048576 | 262144 |
 | [[Qwen3.6-35B-A3B-oQ4e-mtp]] | 262144 | 131072 |
+| [[Qwen4-35B-A3B-oQ8e-mtp]] | 1048576 | 262144 |
+| [[Inkling-2-Mini-oQ4e-mtp]] | 1048576 | 131072 |
+| [[gemma-4-31B-it-oQ8e-mtp]] | 262144 | 262144 |
 | [[Qwen3.8-Flash-Next-oQ6e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ4e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] | 262144 | 131072 |
-| [[gemma-4-31B-it-oQ8e-mtp]] | 262144 | 262144 |
-| [[Inkling-2-Mini-oQ4e-mtp]] | 1048576 | 131072 |
 
 ## How OpenCode connects
 
