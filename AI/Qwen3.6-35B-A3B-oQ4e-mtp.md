@@ -81,8 +81,8 @@
 | Client output limit | 16384 |
 | Tools | Yes |
 | Image input | Yes |
-| Reasoning | Supported, toggle only |
+| Reasoning | Supported, toggle only (`#off` variant) |
 
-Used by OpenCode agents: `general` and `explore` (thinking off, 12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps) — the latter three turn thinking off with `reasoning_effort: none` plus `chat_template_kwargs: {enable_thinking: false}` in the request body.
+Used by OpenCode agents: `general` and `explore` (12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps) — all five use the model's `#off` variant, which sends `chat_template_kwargs: {enable_thinking: false}` to turn thinking off.
 
 *Max tokens 16384 kept deliberately — compaction summaries observed in session history stay far below the cap, and OpenCode shortens over-long histories on the input side. Revisit only if a summary is ever truncated (`finish_reason: length`): raise the client `limit.output` and the server max tokens together — raising the server alone has no effect, since OpenCode sends its own limit.*

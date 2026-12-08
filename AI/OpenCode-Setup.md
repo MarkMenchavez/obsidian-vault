@@ -72,5 +72,5 @@ Each model's client `effort` list in `opencode.json` matches the model's real la
 
 - Agent roles, modes, guardrails, and where the Playground charters live are documented in [[OpenCode-Agents]].
 - Qwen3.8-Flash-Next `oQ3.5e` and `oQ4e` are defined in the provider but no agent routes to them — they were downloaded on oMLX's recommendation at different `iogpu.wired_limit_mb` settings; see [[oMLX-Server]].
-- Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort; "Reasoning off" means `reasoning_effort: none` in the agent request — the `title`, `summary`, and `compaction` agents additionally send `chat_template_kwargs: {enable_thinking: false}`.
+- Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort. "Reasoning off" is the `#off` variant: Qwen3.6 and gemma each define it explicitly (`chat_template_kwargs: {enable_thinking: false}`), because `toggle: true` alone builds no variants for the `openai-compatible` package — an explicit `variants` entry is required. All five Qwen3.6 agents (`general`, `explore`, `title`, `summary`, `compaction`) use `#off`; earlier `request.body` overlays on the maintenance agents were dead config (V2 does not send agent request overlays).
 - Client output limits per model are listed in each model note's OpenCode section; where they differ from the server's max tokens, the note calls it out.

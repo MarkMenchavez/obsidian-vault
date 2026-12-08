@@ -76,9 +76,9 @@
 | Client output limit | 32768 |
 | Tools | Yes |
 | Image input | Yes |
-| Reasoning | Supported, toggleable |
+| Reasoning | Supported, toggle only (`#off` variant) |
 | Effort levels | — |
 
-Used by OpenCode agents: `scribe`.
+Used by OpenCode agents: `scribe` (base model, thinking on). The `#off` variant — `chat_template_kwargs: {enable_thinking: false}` — is defined but unused; like Qwen3.6, it must be explicit because `toggle: true` builds no variants for the `openai-compatible` package.
 
 *Reasoning off is offered as an `off` variant that sends `chat_template_kwargs: {enable_thinking: false}` per request.*
