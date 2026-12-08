@@ -11,8 +11,10 @@
 | Model Alias | Qwen4-35B-A3B-oQ8e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
-| Pinned | On |
+| Pinned | Off |
 | Enable Thinking | On |
+
+Unpinned deliberately (was pinned): oMLX evicts unpinned models under memory pressure, so an unpinned Qwen4 lets gemma (`scribe`) load on demand — see the budget note in [[oMLX]].
 
 ## Generation Defaults
 

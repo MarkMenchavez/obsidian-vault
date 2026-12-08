@@ -83,16 +83,15 @@ From `/health`:
 
 ## Model pinning
 
-oMLX keeps pinned models resident in the engine pool, past the keep-warm window. Pinning is a per-model setting (`is_pinned`, set in the admin panel, reported by `/admin/api/models`) and is orthogonal to TTLs — per-model TTLs remain unset, so the global 1800 s window still applies to unpinned models. Two models are pinned:
+oMLX keeps pinned models resident in the engine pool, past the keep-warm window. Pinning is a per-model setting (`is_pinned`, set in the admin panel, reported by `/admin/api/models`) and is orthogonal to TTLs — per-model TTLs remain unset, so the global 1800 s window still applies to unpinned models. One model is pinned:
 
 | Model | Size | Routed to |
 | --- | --- | --- |
-| Qwen4-35B-A3B-oQ8e-mtp | 62.29 GB (actual) | default, `plan`, `build`, `architect`, `debugger` |
 | Qwen3.6-35B-A3B-oQ4e-mtp | 22.11 GB (actual) | `general`, `explore`, `title`, `summary`, `compaction` |
 
-The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
+Qwen4-35B-A3B-oQ8e-mtp (the default model; `plan`, `build`, `architect`, `debugger`) was unpinned deliberately so gemma (`scribe`) can load on demand — see the budget note. The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
 
-Budget note: the two pinned models total ~84.4 GB against the ~108.9 GiB (~116.9 GB) pool ceiling — but the raw arithmetic overstates usable headroom: engine-pool overhead counts against the ceiling, and oMLX does not evict pinned models to make room. Verified by direct load test: gemma-4-31B (33.93 GB) fails to load with both workhorses resident — HTTP 507, 'unload another model' — yet loads fine alongside either one alone; Inkling-2-Mini (~17.7 GB estimated) loads alongside both. Consequences: `scribe` needs one workhorse temporarily unloaded first — the admin `unload` endpoint works even on pinned models; reload it afterwards — while `reviewer` loads on demand without eviction. Both unpinned models compete for the remaining headroom.
+Budget note: the pool ceiling is ~109 GiB and engine-pool overhead counts against it. oMLX evicts unpinned models under memory pressure (LRU; pinned models are protected) — verified: with Qwen4 + Qwen3.6 resident, a gemma inference request (the `scribe` path) preflight-evicts the unpinned residents and loads gemma (~35 GB actual); the next Qwen4 request then evicts gemma and reloads Qwen4. Both transitions are automatic — gemma's load took seconds, and Qwen4's reload recovered the requesting session mid-turn. The earlier failure mode — HTTP 507, 'unload another model' — occurred only when both workhorses were pinned, leaving nothing evictable. Trade-off: `scribe` and Qwen4 work ping-pong — each evicts the other — so alternating them pays a model reload each way.
 
 ## Served models
 

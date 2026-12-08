@@ -81,6 +81,6 @@
 
 Used by OpenCode agents: `scribe` (base model, thinking on). The `#off` variant — `chat_template_kwargs: {enable_thinking: false}` — is defined but unused; like Qwen3.6, it must be explicit because `toggle: true` builds no variants for the `openai-compatible` package. Verified directly against oMLX: the base model thinks; `enable_thinking: false` disables thinking; oMLX additionally maps `reasoning_effort: off` to thinking-off, though the client declares no effort levels for this model.
 
-Loading note: gemma fails to load (HTTP 507) while both pinned workhorses are resident — oMLX will not evict pinned models to make room. `scribe` needs one workhorse temporarily unloaded first; see the budget note in [[oMLX]].
+Loading note: gemma loads on demand via oMLX preflight eviction — with Qwen4 unpinned, a `scribe` request evicts the unpinned residents (Qwen4, Inkling) and loads gemma; the next Qwen4 request evicts gemma back out. Verified end-to-end; pinned models (Qwen3.6) are never evicted. See the budget note in [[oMLX]].
 
 *Reasoning off is offered as an `off` variant that sends `chat_template_kwargs: {enable_thinking: false}` per request.*
