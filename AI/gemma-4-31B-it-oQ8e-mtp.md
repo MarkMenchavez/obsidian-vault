@@ -79,6 +79,8 @@
 | Reasoning | Supported, toggle only (`#off` variant) |
 | Effort levels | — |
 
-Used by OpenCode agents: `scribe` (base model, thinking on). The `#off` variant — `chat_template_kwargs: {enable_thinking: false}` — is defined but unused; like Qwen3.6, it must be explicit because `toggle: true` builds no variants for the `openai-compatible` package.
+Used by OpenCode agents: `scribe` (base model, thinking on). The `#off` variant — `chat_template_kwargs: {enable_thinking: false}` — is defined but unused; like Qwen3.6, it must be explicit because `toggle: true` builds no variants for the `openai-compatible` package. Verified directly against oMLX: the base model thinks; `enable_thinking: false` disables thinking; oMLX additionally maps `reasoning_effort: off` to thinking-off, though the client declares no effort levels for this model.
+
+Loading note: gemma fails to load (HTTP 507) while both pinned workhorses are resident — oMLX will not evict pinned models to make room. `scribe` needs one workhorse temporarily unloaded first; see the budget note in [[oMLX]].
 
 *Reasoning off is offered as an `off` variant that sends `chat_template_kwargs: {enable_thinking: false}` per request.*

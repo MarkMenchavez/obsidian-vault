@@ -79,7 +79,7 @@ From `/health`:
 
 | Property | Value |
 | --- | --- |
-| Memory ceiling | 116694392912 bytes (~108.7 GiB) |
+| Memory ceiling | 116940858960 bytes (~108.9 GiB) |
 
 ## Model pinning
 
@@ -87,12 +87,12 @@ oMLX keeps pinned models resident in the engine pool, past the keep-warm window.
 
 | Model | Size | Routed to |
 | --- | --- | --- |
-| Qwen4-35B-A3B-oQ8e-mtp | 58.01 GB (actual) | default, `plan`, `build`, `architect`, `debugger` |
-| Qwen3.6-35B-A3B-oQ4e-mtp | 21.20 GB (actual) | `general`, `explore`, `title`, `summary`, `compaction` |
+| Qwen4-35B-A3B-oQ8e-mtp | 62.29 GB (actual) | default, `plan`, `build`, `architect`, `debugger` |
+| Qwen3.6-35B-A3B-oQ4e-mtp | 22.11 GB (actual) | `general`, `explore`, `title`, `summary`, `compaction` |
 
-The other five served models are not pinned. Sizes are as reported by `/admin/api/models`.
+The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
 
-Budget note: the two pinned models total ~79.2 GB against the ~108.7 GiB (~116.7 GB) pool ceiling, leaving ~37.5 GB of headroom — enough for gemma-4-31B (33.93 GB estimated) to load alongside them for `scribe`. Inkling-2-Mini (16.47 GB estimated, `reviewer`) is deliberately unpinned to keep that room; it loads on demand. Inkling and gemma cannot both stay resident next to the two workhorses (79.2 + 16.5 + 33.9 GB exceeds the ceiling); both are unpinned, so they compete for the remaining headroom.
+Budget note: the two pinned models total ~84.4 GB against the ~108.9 GiB (~116.9 GB) pool ceiling — but the raw arithmetic overstates usable headroom: engine-pool overhead counts against the ceiling, and oMLX does not evict pinned models to make room. Verified by direct load test: gemma-4-31B (33.93 GB) fails to load with both workhorses resident — HTTP 507, 'unload another model' — yet loads fine alongside either one alone; Inkling-2-Mini (~17.7 GB estimated) loads alongside both. Consequences: `scribe` needs one workhorse temporarily unloaded first — the admin `unload` endpoint works even on pinned models; reload it afterwards — while `reviewer` loads on demand without eviction. Both unpinned models compete for the remaining headroom.
 
 ## Served models
 

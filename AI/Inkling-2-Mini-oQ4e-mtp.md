@@ -2,7 +2,7 @@
 
 *The `reviewer` agent model — a small reasoning model.*
 *Selected as a Hugging Face-trending model; see [[oMLX-Server]].*
-*Deliberately not pinned in oMLX: pinning it would leave too little engine-pool headroom for gemma (`scribe`) to load alongside the two pinned workhorses — see [[oMLX]]. Do not re-pin.*
+*Deliberately not pinned in oMLX: pinning it would consume engine-pool headroom the unpinned models need on demand — see the budget note in [[oMLX]]. Do not re-pin.*
 *Server-side settings read from [[oMLX]].*
 
 ## Basic Settings
@@ -82,3 +82,5 @@
 | Default effort | low |
 
 Used by OpenCode agents: `reviewer`.
+
+Verified directly against oMLX: thinking cannot be disabled per request for this model. `none` still produces genuine `reasoning_content` (content-checked), and `chat_template_kwargs: {enable_thinking: false}` does not disable it either. oMLX's options list for this model is low→max; `none` and `minimal` are accepted but do not map to thinking-off. The ladder scales on average — `minimal` through `xhigh` lengthen reasoning — but per-request variance is high: the same level can produce very different reasoning lengths across runs. No routed agent uses `none`; `reviewer` uses `low`.

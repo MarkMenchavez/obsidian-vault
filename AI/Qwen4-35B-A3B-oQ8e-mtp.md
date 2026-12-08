@@ -85,3 +85,5 @@
 | Default effort | low |
 
 Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), and as the default model.
+
+All four effort levels verified directly against oMLX: `off` disables thinking entirely (no `reasoning_content`); `low`, `high`, `xhigh` scale reasoning length monotonically. oMLX accepts `off` even though its generic options list (low→max) omits it.
