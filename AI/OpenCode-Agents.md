@@ -6,18 +6,18 @@ Reference for the agent personas used with the harness: who they are, what each 
 
 | Agent | Role | Mode | Model (global config) | Steps |
 | --- | --- | --- | --- | --- |
-| plan | Technical planner — analysis and incremental plans | primary | Qwen4-35B-A3B (high) | — |
-| build | Implementation engineer — writes, builds, tests | primary | Qwen4-35B-A3B (low) | — |
-| specialist | Escalation builder for complex requirements | primary | Qwen3.8-Flash-Next-oQ6e (xhigh) | — |
-| debugger | Defect isolation and root-cause analysis | primary | Qwen4-35B-A3B (high) | — |
-| reviewer | Independent code review and QA | primary | Inkling-2-Mini (low) | — |
-| architect | Principal architect — structure, boundaries, decisions | primary | Qwen4-35B-A3B (high) | — |
-| scribe | Technical writer — docs, ADRs, agent context | primary | gemma-4-31B-it | — |
 | general | Research and multi-step work | subagent | Qwen3.6-35B-A3B (low) | 12 |
 | explore | Search and read code or web sources, no edits | subagent | Qwen3.6-35B-A3B (low) | 12 |
 | title | Session titles | hidden | Qwen3.6-35B-A3B | 2 |
 | summary | Summarization | hidden | Qwen3.6-35B-A3B | 4 |
 | compaction | Context compaction | hidden | Qwen3.6-35B-A3B | 4 |
+| plan | Technical planner — analysis and incremental plans | primary | Qwen4-35B-A3B (high) | — |
+| build | Implementation engineer — writes, builds, tests | primary | Qwen4-35B-A3B (low) | — |
+| debugger | Defect isolation and root-cause analysis | primary | Qwen4-35B-A3B (high) | — |
+| reviewer | Independent code review and QA | primary | Inkling-2-Mini (low) | — |
+| architect | Principal architect — structure, boundaries, decisions | primary | Qwen4-35B-A3B (high) | — |
+| specialist | Escalation builder for complex requirements | primary | Qwen3.8-Flash-Next-oQ6e (xhigh) | — |
+| scribe | Technical writer — docs, ADRs, agent context | primary | gemma-4-31B-it | — |
 
 ## Persona details
 
@@ -31,10 +31,6 @@ Senior .NET 10 technical planner. Analyzes requirements, investigates the reposi
 
 Senior .NET 10 implementation engineer. Writes, builds, and tests code within approved scope, following the repository's actual architecture. Git commits and history-rewriting commands ask for approval; pushes are denied.
 
-### specialist
-
-Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 50 steps in Playground; the global config no longer pins a step budget. It is invoked only when Qwen4 cannot do the job — a fallback, not a daily driver; that rationale is why it stays on Qwen3.8-Flash-Next-oQ6e despite the slower serving path (MoE expert + SSD offload).
-
 ### debugger
 
 Senior .NET 10 debugging and root-cause analysis engineer. Isolates defects, reproduces failures, and applies minimal, verified fixes with scientific rigor.
@@ -46,6 +42,10 @@ Independent code reviewer and QA specialist. Assesses completed implementations 
 ### architect
 
 Principal .NET 10 architect. Reviews repository structure, layering, boundaries, data access, APIs, and technical decisions; advises while the user decides. Read-only except `docs/` and `TODO.md`, with `dotnet build`/`test` verification.
+
+### specialist
+
+Escalation builder — the more powerful but slower builder, invoked for complex requirements that exceed `build`. Defect isolation belongs to `debugger` (it stops and reports defects instead of fixing them); `reviewer` audits its output. 50 steps in Playground; the global config no longer pins a step budget. It is invoked only when Qwen4 cannot do the job — a fallback, not a daily driver; that rationale is why it stays on Qwen3.8-Flash-Next-oQ6e despite the slower serving path (MoE expert + SSD offload).
 
 ### scribe
 
