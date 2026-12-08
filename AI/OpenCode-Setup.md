@@ -56,6 +56,18 @@ Server-side settings for each model:
 - [[gemma-4-31B-it-oQ8e-mtp]]
 - [[Inkling-2-Mini-oQ4e-mtp]]
 
+## Reasoning effort levels
+
+Each model's client `effort` list in `opencode.json` matches the model's real ladder, verified against the model cards/chat templates (oMLX's per-model `reasoning_levels` corroborate; oMLX accepts any effort value but maps it internally):
+
+| Model | Real levels | Client list |
+| --- | --- | --- |
+| Qwen4 | off, low, high, xhigh (template rejects `medium`) | off, low, high, xhigh |
+| Qwen3.8 ×3 | low, medium, xhigh (template raises on anything else, so no `high`) | low, medium, xhigh |
+| Qwen3.6 | binary thinking on/off, no effort levels | toggle only |
+| gemma | binary thinking on/off, no effort levels | toggle only |
+| Inkling | none, minimal, low, medium, high, xhigh, max (numeric 0.0–0.99, model default high) | full ladder |
+
 ## Notes
 
 - Agent roles, modes, guardrails, and where the Playground charters live are documented in [[OpenCode-Agents]].

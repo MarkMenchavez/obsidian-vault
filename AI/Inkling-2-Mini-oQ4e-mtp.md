@@ -78,7 +78,7 @@
 | Client output limit | 16384 |
 | Tools | Yes |
 | Image input | Yes |
-| Reasoning | Supported (toggle; effort: low, medium, high) |
+| Reasoning | Supported (toggle; effort: none, minimal, low, medium, high, xhigh, max) |
 | Default effort | low |
 
 Used by OpenCode agents: `reviewer`.
