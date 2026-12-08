@@ -5,12 +5,12 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 ## Layout
 
 - `Home.md` — vault index (the graph hub); keep its links current when notes are added, renamed, or removed.
-- `AI/` — one note per LLM model. The filename matches the model alias; the alias is the source of truth for both the filename and the `#` title.
-- `AI/OpenCode-Setup.md` — provider and agent-routing reference derived from the project's `opencode.json`; keep it in sync when models or agents change.
-- `AI/OpenCode-Agents.md` — agent persona reference (roles, guardrails, definition locations); the personas' charters live in `~/Projects/Playground/.opencode/agents/` — keep it in sync when those change.
-- `AI/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change. Its Versions table records OpenCode, oMLX, Obsidian, and plugin versions — update after upgrades.
-- `AI/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool details current.
-- `AI/oMLX-Server.md` — the machine oMLX runs on (MacBook Pro M5 Max, 40-core GPU, 128 GB) and how its specs justify the model selection and quantization; update it if the hardware or deployment change. Do not record private LAN addresses, hostnames, or network topology in vault notes — specs only.
+- `AI/models/` — one note per LLM model. The filename matches the model alias; the alias is the source of truth for both the filename and the `#` title.
+- `AI/opencode/OpenCode-Setup.md` — provider and agent-routing reference derived from the project's `opencode.json`; keep it in sync when models or agents change.
+- `AI/opencode/OpenCode-Agents.md` — agent persona reference (roles, guardrails, definition locations); the personas' charters live in `~/Projects/Playground/.opencode/agents/` — keep it in sync when those change.
+- `AI/opencode/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change. Its Versions table records OpenCode, oMLX, Obsidian, and plugin versions — update after upgrades.
+- `AI/omlx/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool details current.
+- `AI/omlx/oMLX-Server.md` — the machine oMLX runs on (MacBook Pro M5 Max, 40-core GPU, 128 GB) and how its specs justify the model selection and quantization; update it if the hardware or deployment change. Do not record private LAN addresses, hostnames, or network topology in vault notes — specs only.
 - `TODO.md` — open questions and follow-ups as `- [ ]` checkbox tasks. Add items here when research or decisions are pending; check them off (or move the resolution into the relevant note) when done.
 
 ## Note format
@@ -23,7 +23,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 ## Domain knowledge
 
 - `Qwen3.6-35B-A3B-oQ4e-mtp` intentionally uses a smaller Thinking Budget and Limit Tool Result Tokens than the other models — it is meant for fast AI work only. Do not "fix" this inconsistency.
-- `Qwen3.8-Flash-Next-oQ3.5e-mtp` and `Qwen3.8-Flash-Next-oQ4e-mtp` are intentionally unrouted: each was downloaded because oMLX recommends it as the best match at a different `iogpu.wired_limit_mb` setting (see `AI/oMLX-Server.md`). Do not remove them as unused.
+- `Qwen3.8-Flash-Next-oQ3.5e-mtp` and `Qwen3.8-Flash-Next-oQ4e-mtp` are intentionally unrouted: each was downloaded because oMLX recommends it as the best match at a different `iogpu.wired_limit_mb` setting (see `AI/omlx/oMLX-Server.md`). Do not remove them as unused.
 
 ## Known local patches
 
