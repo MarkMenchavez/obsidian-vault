@@ -28,7 +28,7 @@ OpenCode reports its version via `opencode --version`; oMLX via `/openapi.json`;
 | CLI preferences | `~/.config/opencode/cli.json` | Theme (local only) |
 | Server auth | `~/.config/opencode/service.json` | Local server password — redacted, never commit |
 
-Edit the files at `~/.config/opencode/` — that is where the harness reads them. `opencode.json` and `AGENTS.md` are symlinks into a dotfiles repo (so edits are version-controlled), while `cli.json` and `service.json` are plain local files.
+Edit the files at `~/.config/opencode/` — that is where the harness reads them. `opencode.json` and `AGENTS.md` are symlinks into a dotfiles repo (so edits are version-controlled — wiring documented in [[dotfiles]]), while `cli.json` and `service.json` are plain local files.
 
 Gotcha: the running service's config file watcher has repeatedly failed to notice edits arriving through the dotfiles symlink (observed twice during a config audit). After editing `opencode.json` via the symlink, run `opencode service restart` to be sure the change takes effect.
 

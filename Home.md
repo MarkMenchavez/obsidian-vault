@@ -20,6 +20,10 @@ Index of this vault — the hub of the graph.
 - [[Qwen3.8-Flash-Next-oQ4e-mtp]] — spare quant (oMLX best match at a raised wired limit)
 - [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] — spare quant (oMLX best match at the default wired limit)
 
+## Projects
+
+- [[dotfiles]] — config repo: OpenCode harness config and the `~/.config/opencode/` symlink wiring
+
 ## Follow-ups
 
 - [[TODO]] — open questions and research tasks

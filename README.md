@@ -7,6 +7,7 @@ Personal notes vault (Obsidian), synced to GitHub with the [Obsidian Git](https:
 | Path | Purpose |
 | --- | --- |
 | `AI/` | LLM configuration references, in subfolders: `models/` — one note per model (named after its model alias); `omlx/` — `oMLX.md` (inference engine) and `oMLX-Server.md` (the machine it runs on); `opencode/` — `OpenCode-Setup.md` (provider and agent routing), `OpenCode-Agents.md` (agent personas), and `OpenCode-Harness.md` (harness reference) |
+| `Projects/` | One note per project on this machine — what it is, where it lives, how it is wired; `dotfiles.md` covers the config repo and the `~/.config/opencode/` symlink wiring |
 | `TODO.md` | Open questions and follow-ups as checkbox tasks; resolved items get checked off or folded into the relevant note |
 
 ## Conventions
