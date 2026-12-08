@@ -81,7 +81,7 @@
 | Tools | Yes |
 | Image input | Yes |
 | Reasoning | Supported, toggleable |
-| Effort levels | low, medium, high, xhigh |
+| Effort levels | off, low, high, xhigh |
 | Default effort | low |
 
 Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), and as the default model.
