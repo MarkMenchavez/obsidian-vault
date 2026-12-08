@@ -34,8 +34,8 @@ The harness itself — install, config layout, run modes — is documented in [[
 | plan | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
 | build | Qwen4-35B-A3B-oQ8e-mtp | low | — | |
 | architect | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
-| general | Qwen3.6-35B-A3B-oQ4e-mtp | low | 12 | |
-| explore | Qwen3.6-35B-A3B-oQ4e-mtp | low | 12 | |
+| general | Qwen3.6-35B-A3B-oQ4e-mtp | — | 12 | Reasoning off |
+| explore | Qwen3.6-35B-A3B-oQ4e-mtp | — | 12 | Reasoning off |
 | title | Qwen3.6-35B-A3B-oQ4e-mtp | — | 2 | Reasoning off |
 | summary | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off |
 | compaction | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off |
