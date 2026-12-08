@@ -86,3 +86,5 @@
 | Default effort | medium |
 
 Used by OpenCode agents: none — defined in the provider but no agent routes to it.
+
+Verified directly against oMLX: the ladder scales monotonically (93 → 198 → 384 chars), and `reasoning_effort: off` disables thinking. Template ladder, the `#off` gap, and residency/eviction behavior: see [[OpenCode-Setup]] and [[Qwen3.8-Flash-Next-oQ6e-mtp]].

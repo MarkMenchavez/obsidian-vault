@@ -86,3 +86,5 @@
 | Default effort | medium |
 
 Used by OpenCode agents: `specialist` (xhigh).
+
+Verified directly against oMLX: the `low`/`medium`/`xhigh` ladder scales reasoning monotonically (93 → 212 → 375 chars), and `reasoning_effort: off` disables thinking — the template ladder is `off, low, medium, xhigh`; out-of-ladder values (e.g. `high`) do not raise, oMLX maps them internally (`high` ≈ `xhigh`). The `#xhigh` variant resolves end-to-end despite `toggle: true` (the effort list builds variants; the missing-variant issue is specific to toggle-only models). There is no `#off` variant, so thinking cannot be disabled from OpenCode for this model — see [[OpenCode-Setup]]. Residency: MoE expert offload keeps ~20 GB resident, but alongside both workhorses (~82 GB) the ~8 GiB headroom is too tight — oMLX evicted this model within minutes of its last request, so `specialist` pays a load cost (~16 s warm) after idle.
