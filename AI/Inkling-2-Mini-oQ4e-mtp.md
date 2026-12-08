@@ -78,9 +78,9 @@
 | Client output limit | 16384 |
 | Tools | Yes |
 | Image input | Yes |
-| Reasoning | Supported (toggle; effort: none, minimal, low, medium, high, xhigh, max) |
+| Reasoning | Supported (toggle; effort: low, medium, high, xhigh, max) |
 | Default effort | low |
 
 Used by OpenCode agents: `reviewer`.
 
-Verified directly against oMLX: thinking cannot be disabled per request for this model. `none` still produces genuine `reasoning_content` (content-checked), and `chat_template_kwargs: {enable_thinking: false}` does not disable it either. oMLX's options list for this model is low→max; `none` and `minimal` are accepted but do not map to thinking-off. The ladder scales on average — `minimal` through `xhigh` lengthen reasoning — but per-request variance is high: the same level can produce very different reasoning lengths across runs. No routed agent uses `none`; `reviewer` uses `low`.
+Verified directly against oMLX: thinking cannot be disabled per request for this model — `none` still produces genuine `reasoning_content` (content-checked), and `chat_template_kwargs: {enable_thinking: false}` does not disable it either. oMLX's official ladder for this model is `low→max` (default `low`); the model card additionally lists `none` and `minimal` (numeric 0.0–0.99 scale, model default high), but both were removed from the client effort list as intentional. A/B testing: `none` behaves unlike either thinking-off or the no-effort default (~218 vs ~330 completion tokens, reasoning still on), and `minimal` is indistinguishable from `low` (~157 vs ~180 tokens, samples cross over). The `low→max` ladder scales on average, but per-request variance is high: the same level can produce very different reasoning lengths across runs. `reviewer` uses `low`.

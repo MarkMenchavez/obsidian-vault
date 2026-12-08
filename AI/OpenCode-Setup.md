@@ -58,7 +58,7 @@ Server-side settings for each model:
 
 ## Reasoning effort levels
 
-Each model's client `effort` list in `opencode.json` matches the model's real ladder, verified against the model cards/chat templates (oMLX's per-model `reasoning_levels` corroborate; oMLX accepts any effort value but maps it internally):
+Each model's client `effort` list in `opencode.json` matches the model's real ladder, verified against the model cards/chat templates (oMLX's per-model `reasoning_levels` corroborate; oMLX accepts any effort value but maps it internally). One deliberate exception: Inkling (see Notes).
 
 | Model | Real levels | Client list |
 | --- | --- | --- |
@@ -66,11 +66,12 @@ Each model's client `effort` list in `opencode.json` matches the model's real la
 | Qwen3.8 ×3 | low, medium, xhigh (template raises on anything else, so no `high`) | low, medium, xhigh |
 | Qwen3.6 | binary thinking on/off, no effort levels | toggle only |
 | gemma | binary thinking on/off, no effort levels | toggle only |
-| Inkling | none, minimal, low, medium, high, xhigh, max (numeric 0.0–0.99, model default high) | full ladder |
+| Inkling | model card: none, minimal, low, medium, high, xhigh, max (numeric 0.0–0.99, model default high); oMLX official: low→max | low, medium, high, xhigh, max — `none`/`minimal` removed, see Notes |
 
 ## Notes
 
 - Agent roles, modes, guardrails, and where the Playground charters live are documented in [[OpenCode-Agents]].
+- Inkling's `none` and `minimal` were removed from the client effort list as intentional. oMLX's official ladder for Inkling is `low→max`; `none` does not disable thinking (it produces genuine reasoning, and A/B testing shows it behaves unlike both thinking-off and the no-effort default), and `minimal` is indistinguishable from `low`. No agent used either. Details and measurements in [[Inkling-2-Mini-oQ4e-mtp]].
 - Qwen3.8-Flash-Next `oQ3.5e` and `oQ4e` are defined in the provider but no agent routes to them — they were downloaded on oMLX's recommendation at different `iogpu.wired_limit_mb` settings; see [[oMLX-Server]].
 - Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort. "Reasoning off" is the `#off` variant: Qwen3.6 and gemma each define it explicitly (`chat_template_kwargs: {enable_thinking: false}`), because `toggle: true` alone builds no variants for the `openai-compatible` package — an explicit `variants` entry is required. Of the Qwen3.6 agents, only the lightweight `title` and `summary` use `#off`; `general`, `explore`, and `compaction` run the base model with thinking on. Earlier `request.body` overlays on the maintenance agents were dead config (V2 does not send agent request overlays).
 - Client output limits per model are listed in each model note's OpenCode section; where they differ from the server's max tokens, the note calls it out.
