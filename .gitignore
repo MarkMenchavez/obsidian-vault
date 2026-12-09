@@ -2,6 +2,7 @@
 # Volatile UI state: rewritten on every session, causes merge conflicts
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/graph.json
 
 # Plugin settings: some plugins store API keys/tokens here
 .obsidian/plugins/*/data.json
