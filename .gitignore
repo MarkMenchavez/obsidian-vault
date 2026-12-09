@@ -7,6 +7,9 @@
 # Plugin settings: some plugins store API keys/tokens here
 .obsidian/plugins/*/data.json
 
+# Plugin conversation transcripts (sensitive — do not commit)
+.obsidian/plugins/hermes-agent/history.json
+
 # Junk
 .obsidian/cache
 .trash/

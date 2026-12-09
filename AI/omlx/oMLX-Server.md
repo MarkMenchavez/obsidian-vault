@@ -19,7 +19,7 @@ The Mac is used as a laptop/desktop workstation, not a headless server: macOS an
 
 ## Why the specs matter
 
-The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~108.7 GiB of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them determine the serving throughput.
+The 128 GB of unified memory is shared by CPU and GPU, and oMLX reserves ~100 GB+ of it for the model engine pool (see [[oMLX]]). How much of it the GPU may wire is governed by macOS's `iogpu.wired_limit_mb` — that setting shapes which models oMLX recommends and which quants fit, as detailed below. The 40 GPU cores and the unified-memory bandwidth behind them determine the serving throughput.
 
 ## Model selection
 
