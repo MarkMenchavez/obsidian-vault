@@ -110,3 +110,19 @@ All seven models in this vault, with their native and server-side context length
 ## How OpenCode connects
 
 The `omlx` provider in the harness config uses the `@opencode/ai/providers/openai-compatible` package pointed at `OMLX_BASE_URL` — see [[OpenCode-Setup]] for the full provider block and agent routing.
+
+## Inkling activity watcher
+
+On Dec 9 an unidentified client hit [[Inkling-2-Mini-oQ4e-mtp]] — ~12 requests with prompts 87k–128k and a constant `max_tokens=19661` (15% of its 131072 served context), plus a 512-token probe. It was not this VM's opencode (no DB/log traces; last local use Dec 8) and not VS Code chat (which uses `max_tokens=16384` for Inkling). The client was never identified; the distinctive `max_tokens=19661` requests have not recurred since Dec 9.
+
+A watcher catches any return:
+
+- **Service:** `omlx-inkling-watch.service` (systemd user, linger enabled), script `~/.local/bin/omlx-inkling-watch.sh`.
+- **Log:** appends every event to `~/.local/state/omlx-inkling-watch/events.log`, with a desktop notification.
+
+If the watcher fires while nothing of yours is running:
+
+1. On the Mac, run `lsof -i :8000` immediately — a connection from the Try Omarchy runtime means the client is inside the VM; any other process is the client. Also check the oMLX GUI's chat page and bench feature, the oMLX console access logs, and a Mac-side opencode DB.
+2. Then rotate the oMLX API key.
+
+Caveat: the Try Omarchy app (QEMU host) proxies all guest→oMLX traffic via SLIRP, so Mac-side `lsof` shows VM traffic as its own localhost connection — it is a proxy, not a client.
