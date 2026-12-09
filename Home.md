@@ -9,6 +9,7 @@ Index of this vault — the hub of the graph.
 - [[OpenCode-Setup]] — provider configuration and agent routing
 - [[OpenCode-Agents]] — agent personas: roles, guardrails, charters
 - [[OpenCode-Harness]] — harness reference: config locations, versions, how it runs
+- [[Hermes-Agent]] — agent harness: config, provider wiring, Obsidian plugin
 - [[VSCode-Chat-Models]] — VS Code chat language-model config (oMLX provider)
 
 ## Models
