@@ -11,6 +11,7 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 - `AI/opencode/OpenCode-Harness.md` — harness reference (config locations, env vars, run modes); update it if install paths, config locations, or run modes change. Its Versions table records OpenCode, oMLX, Obsidian, and plugin versions — update after upgrades.
 - `AI/omlx/oMLX.md` — the inference engine serving the models (API surface, engine pool, served models); keep its version and engine-pool details current.
 - `AI/omlx/oMLX-Server.md` — the machine oMLX runs on (MacBook Pro M5 Max, 40-core GPU, 128 GB) and how its specs justify the model selection and quantization; update it if the hardware or deployment change. Do not record private LAN addresses, hostnames, or network topology in vault notes — specs only.
+- `AI/hermes/Hermes-Agent.md` — the Hermes agent harness (config layout, provider wiring, Obsidian plugin); update it if the install, config locations, provider, or plugin change. Its Versions table records Hermes and plugin versions — update after upgrades.
 - `Projects/` — one note per project on this machine. `Projects/dotfiles.md` documents the config repo and the `~/.config/opencode/` symlink wiring; add a note per new project (Playground pending — see `TODO.md`).
 - `TODO.md` — open questions and follow-ups as `- [ ]` checkbox tasks. Add items here when research or decisions are pending; check them off (or move the resolution into the relevant note) when done.
 
