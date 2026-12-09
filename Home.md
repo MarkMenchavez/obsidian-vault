@@ -9,6 +9,7 @@ Index of this vault — the hub of the graph.
 - [[OpenCode-Setup]] — provider configuration and agent routing
 - [[OpenCode-Agents]] — agent personas: roles, guardrails, charters
 - [[OpenCode-Harness]] — harness reference: config locations, versions, how it runs
+- [[VSCode-Chat-Models]] — VS Code chat language-model config (oMLX provider)
 
 ## Models
 
@@ -22,7 +23,7 @@ Index of this vault — the hub of the graph.
 
 ## Projects
 
-- [[dotfiles]] — config repo: OpenCode harness config and the `~/.config/opencode/` symlink wiring
+- [[dotfiles]] — config repo: OpenCode harness config, VS Code chat models, and the symlink wiring
 
 ## Follow-ups
 
