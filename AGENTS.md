@@ -37,3 +37,4 @@ This is an Obsidian notes vault synced to GitHub. Keep changes small, verifiable
 - Never commit `.obsidian/workspace.json` or plugin `data.json` files (they are gitignored for a reason).
 - Binary attachments (images, PDFs, audio, video) are Git LFS-tracked via `.gitattributes`; make sure `git-lfs` is installed before staging them.
 - Do not rewrite git history or force-push unless explicitly asked.
+- Before saying work is done, run the verification command and check its real output — a command you did not see output for did not execute. Never claim something is removed, fixed, or verified without the actual tool output in hand; if a tool call was not actually run, say so instead of summarising it as complete.
