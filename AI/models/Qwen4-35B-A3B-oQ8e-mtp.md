@@ -43,7 +43,7 @@ Pinned deliberately (was unpinned): Qwen4 stays resident in the engine pool past
 | Minimum Prompt Tokens | 128 |
 | Prefill Accelerator | Off |
 
-DFlash 2 drafting uses `RadixArk/Qwen4-35B-A3B-Dflash2` as a batched drafter — a ~0.8 GB helper model (block=4, adaptive, target layers [19, 23, 27, 31, 35]), enabled in the oMLX admin GUI. The alias still says `mtp`, but speculation now runs through DFlash 2; the server log at model load confirms the drafter.
+DFlash 2 drafting uses `RadixArk/Qwen4-35B-A3B-Dflash2` as a batched drafter — a ~0.8 GB helper model (block=4, adaptive, target layers [19, 23, 27, 31, 35]), enabled in the oMLX admin GUI. The alias still says `mtp`, but speculation now runs through DFlash 2; the server log at model load confirms the drafter. The drafter is hidden from the API (`is_hidden=true`; absent from `/v1/models`) — that affects exposure only; drafting runs inside the Qwen4 engine.
 
 ## Memory Saving
 

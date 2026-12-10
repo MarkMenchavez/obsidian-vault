@@ -109,7 +109,7 @@ All seven models in this vault, with their native and server-side context length
 | [[Qwen3.8-Flash-Next-oQ4e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] | 262144 | 131072 |
 
-The engine pool also carries a helper model for Qwen4's DFlash 2 drafting — `Qwen4-35B-A3B-Dflash2` (`RadixArk`, ~0.8 GB, `is_helper` in `/admin/api/models`). It is not a vault model and OpenCode does not route to it; it only backs Qwen4's speculative decoding.
+The engine pool also carries a helper model for Qwen4's DFlash 2 drafting — `Qwen4-35B-A3B-Dflash2` (`RadixArk`, ~0.8 GB). It is hidden from the API (`is_hidden=true`; absent from `/v1/models`) and only backs Qwen4's speculative decoding — it is not a vault model and OpenCode does not route to it.
 
 ## How OpenCode connects
 
