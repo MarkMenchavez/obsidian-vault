@@ -6,11 +6,11 @@ Reference for the agent personas used with the harness: who they are, what each 
 
 | Agent | Role | Mode | Model (global config) | Steps |
 | --- | --- | --- | --- | --- |
-| general | Research and multi-step work | subagent | Qwen3.6-35B-A3B | 12 |
-| explore | Search and read code or web sources, no edits | subagent | Qwen3.6-35B-A3B | 12 |
-| title | Session titles | hidden | Qwen3.6-35B-A3B | 2 |
-| summary | Summarization | hidden | Qwen3.6-35B-A3B | 4 |
-| compaction | Context compaction | hidden | Qwen3.6-35B-A3B | 4 |
+| general | Research and multi-step work | subagent | Qwen4-35B-A3B (low) | 12 |
+| explore | Search and read code or web sources, no edits | subagent | Qwen4-35B-A3B (low) | 12 |
+| title | Session titles | hidden | Qwen4-35B-A3B (off) | 2 |
+| summary | Summarization | hidden | Qwen4-35B-A3B (off) | 4 |
+| compaction | Context compaction | hidden | Qwen4-35B-A3B (low) | 4 |
 | plan | Technical planner — analysis and incremental plans | primary | Qwen4-35B-A3B (high) | — |
 | build | Implementation engineer — writes, builds, tests | primary | Qwen4-35B-A3B (low) | — |
 | debugger | Defect isolation and root-cause analysis | primary | Qwen4-35B-A3B (high) | — |
@@ -53,8 +53,9 @@ Technical writer and documentation specialist. Simplifies, reviews, and maintain
 
 ### Built-ins and maintenance agents
 
-- `general` and `explore` are OpenCode's built-in subagents, re-routed to Qwen3.6 with a 12-step cap. `general` handles research and multi-step work (it cannot launch further subagents); `explore` searches and reads without editing.
-- `title` and `summary` are hidden maintenance agents on Qwen3.6 with reasoning off; `compaction` runs the base model with thinking on — none are selectable directly. `compaction` drives the 15% auto-compaction buffer.
+- `general` and `explore` are OpenCode's built-in subagents, re-routed to Qwen4 at `low` effort with a 12-step cap. `general` handles research and multi-step work (it cannot launch further subagents); `explore` searches and reads without editing.
+- `title` and `summary` are hidden maintenance agents on Qwen4 with reasoning off (`#off`); `compaction` runs Qwen4 at `low` effort — none are selectable directly. `compaction` drives the 15% auto-compaction buffer.
+- No agent routes to Qwen3.6-35B-A3B-oQ4e-mtp anymore: it stays defined in the provider's model list for manual or project-level use — see [[Qwen3.6-35B-A3B-oQ4e-mtp]].
 - Playground also overrides the built-in `build` and `plan` with .NET charters (above); outside Playground they run OpenCode's default prompts with the globally assigned models.
 
 ## Where definitions live

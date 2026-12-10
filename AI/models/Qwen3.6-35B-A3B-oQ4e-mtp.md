@@ -1,6 +1,6 @@
 # Qwen3.6-35B-A3B-oQ4e-mtp
 
-*The fast-work model — handles `general`, `explore`, and the background agents (`title`, `summary`, `compaction`).*
+*The fast-work model — currently unrouted: the built-in and maintenance agents (`general`, `explore`, `title`, `summary`, `compaction`) moved to Qwen4-35B-A3B-oQ8e-mtp; see [[OpenCode-Agents]].*
 *Selected on oMLX's recommendation as the "faster, but less capable" option; see [[oMLX-Server]].*
 *Used for fast AI work only — the smaller Thinking Budget and Limit Tool Result Tokens are intentional.*
 *Server-side settings read from [[oMLX]].*
@@ -85,6 +85,6 @@ Unpinned deliberately (was pinned): Qwen4 now carries the pin, so this is the ev
 | Image input | Yes |
 | Reasoning | Supported, toggle only (`#off` variant) |
 
-Used by OpenCode agents: `general` and `explore` (12 steps), `title` (2 steps), `summary` (4 steps), and `compaction` (4 steps). `general`, `explore`, and `compaction` run the base model with thinking on; only the lightweight `title` and `summary` use the `#off` variant, which sends `chat_template_kwargs: {enable_thinking: false}` to turn thinking off.
+No agent routes to this model currently — `general`, `explore`, `title`, `summary`, and `compaction` moved to Qwen4-35B-A3B-oQ8e-mtp. The model stays defined in the provider's model list (capabilities, limits, and the `#off` variant, which sends `chat_template_kwargs: {enable_thinking: false}`) for manual or project-level routing.
 
 *Max tokens 16384 kept deliberately — compaction summaries observed in session history stay far below the cap, and OpenCode shortens over-long histories on the input side. Revisit only if a summary is ever truncated (`finish_reason: length`): raise the client `limit.output` and the server max tokens together — raising the server alone has no effect, since OpenCode sends its own limit.*

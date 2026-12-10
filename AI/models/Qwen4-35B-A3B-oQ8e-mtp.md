@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B-oQ8e-mtp
 
-*The default model and main workhorse — handles `plan`, `build`, `architect`, and `debugger`.*
+*The default model and main workhorse — handles `plan`, `build`, `architect`, `debugger`, and the built-in/maintenance agents (`general`, `explore`, `title`, `summary`, `compaction`).*
 *Selected from the Hugging Face-trending Qwen4-35B-A3B family; see [[oMLX-Server]].*
 *Server-side settings read from [[oMLX]].*
 
@@ -88,6 +88,6 @@ DFlash 2 drafting uses `RadixArk/Qwen4-35B-A3B-Dflash2` as a batched drafter —
 | Effort levels | off, low, high, xhigh |
 | Default effort | low |
 
-Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), and as the default model.
+Used by OpenCode agents: `plan` (high), `build` (low), `architect` (high), `debugger` (high), `general` and `explore` (low, 12 steps), `compaction` (low, 4 steps), `title` (off, 2 steps), `summary` (off, 4 steps), and as the default model.
 
 All four effort levels verified directly against oMLX: `off` disables thinking entirely (no `reasoning_content`); `low`, `high`, `xhigh` scale reasoning length monotonically. oMLX accepts `off` even though its generic options list (low→max) omits it.

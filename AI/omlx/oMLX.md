@@ -89,7 +89,7 @@ oMLX keeps pinned models resident in the engine pool, past the keep-warm window.
 
 | Model | Size | Routed to |
 | --- | --- | --- |
-| Qwen4-35B-A3B-oQ8e-mtp | 58.09 GB (actual) | `plan`, `build`, `architect`, `debugger`; also the default model |
+| Qwen4-35B-A3B-oQ8e-mtp | 58.09 GB (actual) | `plan`, `build`, `architect`, `debugger`, and the built-in agents; also the default model |
 
 Qwen3.6-35B-A3B-oQ4e-mtp was unpinned deliberately (it was pinned before) so gemma (`scribe`) still has an evictable workhorse — see the budget note. The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
 

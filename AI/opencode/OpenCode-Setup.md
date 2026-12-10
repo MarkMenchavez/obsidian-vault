@@ -34,11 +34,11 @@ The harness itself — install, config layout, run modes — is documented in [[
 | plan | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
 | build | Qwen4-35B-A3B-oQ8e-mtp | low | — | |
 | architect | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
-| general | Qwen3.6-35B-A3B-oQ4e-mtp | — | 12 | |
-| explore | Qwen3.6-35B-A3B-oQ4e-mtp | — | 12 | |
-| title | Qwen3.6-35B-A3B-oQ4e-mtp | — | 2 | Reasoning off (`#off`) |
-| summary | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | Reasoning off (`#off`) |
-| compaction | Qwen3.6-35B-A3B-oQ4e-mtp | — | 4 | |
+| general | Qwen4-35B-A3B-oQ8e-mtp | low | 12 | |
+| explore | Qwen4-35B-A3B-oQ8e-mtp | low | 12 | |
+| title | Qwen4-35B-A3B-oQ8e-mtp | off | 2 | Reasoning off (`#off`) |
+| summary | Qwen4-35B-A3B-oQ8e-mtp | off | 4 | Reasoning off (`#off`) |
+| compaction | Qwen4-35B-A3B-oQ8e-mtp | low | 4 | |
 | specialist | Qwen3.8-Flash-Next-oQ6e-mtp | xhigh | — | |
 | reviewer | Inkling-2-Mini-oQ4e-mtp | low | — | |
 | debugger | Qwen4-35B-A3B-oQ8e-mtp | high | — | |
@@ -73,6 +73,7 @@ Each model's client `effort` list in `opencode.json` matches the model's real la
 - Agent roles, modes, guardrails, and where the Playground charters live are documented in [[OpenCode-Agents]].
 - Inkling's `none` and `minimal` were removed from the client effort list as intentional. oMLX's official ladder for Inkling is `low→max`; `none` does not disable thinking (it produces genuine reasoning, and A/B testing shows it behaves unlike both thinking-off and the no-effort default), and `minimal` is indistinguishable from `low`. No agent used either. Details and measurements in [[Inkling-2-Mini-oQ4e-mtp]].
 - Qwen3.8-Flash-Next `oQ3.5e` and `oQ4e` are defined in the provider but no agent routes to them — they were downloaded on oMLX's recommendation at different `iogpu.wired_limit_mb` settings; see [[oMLX-Server]].
-- Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort — the effort list builds `#<level>` variants even when `toggle: true` (verified: Qwen3.8's `#xhigh` resolves end-to-end). Toggle-only models with no effort list build nothing, so Qwen3.6 and gemma each define `#off` explicitly (`chat_template_kwargs: {enable_thinking: false}`), and Qwen4 gets its `#off` from `off` being in its effort list. Of the Qwen3.6 agents, only the lightweight `title` and `summary` use `#off`; `general`, `explore`, and `compaction` run the base model with thinking on. Earlier `request.body` overlays on the maintenance agents were dead config (V2 does not send agent request overlays).
+- Qwen3.6-35B-A3B-oQ4e-mtp is likewise defined but unrouted — the built-in and maintenance agents (`general`, `explore`, `title`, `summary`, `compaction`) moved to Qwen4; see [[OpenCode-Agents]].
+- Effort suffixes (`#high`, `#low`, ...) map to the model's reasoning effort — the effort list builds `#<level>` variants even when `toggle: true` (verified: Qwen3.8's `#xhigh` resolves end-to-end). Toggle-only models with no effort list build nothing, so Qwen3.6 and gemma each define `#off` explicitly (`chat_template_kwargs: {enable_thinking: false}`), and Qwen4 gets its `#off` from `off` being in its effort list. No agent routes to Qwen3.6 anymore — the built-in and maintenance agents moved to Qwen4, so its `#off` variant is currently unused. Earlier `request.body` overlays on the maintenance agents were dead config (V2 does not send agent request overlays).
 - Qwen3.8 ×3 define `#off` via `off` in the effort list (the Qwen4 pattern): `reasoning_effort: off` disables thinking (template ladder `off, low, medium, xhigh`), verified end-to-end. No global agent uses it (`specialist` uses `#xhigh`; the other two quants are unrouted) — it is defined for project-level use: Playground does not use it, but another project might.
 - Client output limits per model are listed in each model note's OpenCode section; where they differ from the server's max tokens, the note calls it out.
