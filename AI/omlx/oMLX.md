@@ -11,7 +11,7 @@ oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 
 | Server version | 0.8.6rc1 |
 | API title | oMLX API |
 
-The version is reported only via `/openapi.json` (the `info.version` field); there is no `/version` endpoint.
+The version is reported via `/openapi.json` (the `info.version` field) and `/api/status` (the `version` field); there is no `/version` endpoint.
 
 ## Endpoints
 
@@ -23,6 +23,8 @@ The version is reported only via `/openapi.json` (the `info.version` field); the
 | `/openapi.json` | API spec, including the server version |
 | `/admin/api/models` | All models on disk, with loaded state |
 | `/admin/api/global-settings` | Full server configuration — scheduler, memory guard, cache, sampling defaults |
+| `/api/status` | Status snapshot — version, uptime, loaded models, request/token totals |
+| `/admin/api/stats` | Engine versions (`engines`: mlx, mlx-lm, mlx-vlm, ...) and runtime cache state |
 
 Auth is a Bearer token; the endpoint and key come from the `OMLX_BASE_URL` and `OMLX_API_KEY` environment variables. The admin API (`/admin/api/*`) accepts the same key — `/openapi.json` lists the full surface.
 

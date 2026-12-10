@@ -81,7 +81,9 @@ Revisit trigger: a workload demands more than its served window — observed tru
 | MLX engine | 0.32.5 |
 | mlx-lm | 0.32.3.dev8+g0d4d3d04f |
 | mlx-vlm | 0.8.1 |
-| Update channel | stable |
+| Update channel | release_candidate |
+
+Sources: `/admin/api/stats` (`engines` block for the component versions, `cli_prefix` for the CLI path) and `/admin/api/update-check` (update channel). The 0.8.6rc1 upgrade left the MLX component versions unchanged.
 
 Note: the admin API (`/admin/api/*`) accepts the same Bearer key as inference — `OMLX_API_KEY` grants admin access, not just model access.
 
