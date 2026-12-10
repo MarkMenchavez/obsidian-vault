@@ -8,7 +8,7 @@ oMLX serves the local LLMs that OpenCode talks to. It runs on a MacBook Pro (M5 
 
 | Property | Value |
 | --- | --- |
-| Server version | 0.8.5 |
+| Server version | 0.8.6rc1 |
 | API title | oMLX API |
 
 The version is reported only via `/openapi.json` (the `info.version` field); there is no `/version` endpoint.
@@ -69,7 +69,7 @@ Sampling defaults:
 | `sampling.top_k` | `0` |
 | `sampling.repetition_penalty` | `1.0` — disabled |
 
-Per-model TTLs are unset on all seven served models, so each model's keep-warm window falls back to the global `idle_timeout.idle_timeout_seconds` (1800 s).
+Per-model TTLs are unset on all seven vault models, so each model's keep-warm window falls back to the global `idle_timeout.idle_timeout_seconds` (1800 s).
 
 `/health` additionally reports a `default_model` (`Qwen4-35B-A3B-oQ8e-mtp`, set via the oMLX GUI) — oMLX's configured default model, but not a routing default: with `model_fallback` off, API requests are never switched to it, so it does not interact with the model the harness selects.
 
@@ -87,11 +87,11 @@ oMLX keeps pinned models resident in the engine pool, past the keep-warm window.
 
 | Model | Size | Routed to |
 | --- | --- | --- |
-| Qwen3.6-35B-A3B-oQ4e-mtp | 22.11 GB (actual) | `general`, `explore`, `title`, `summary`, `compaction` |
+| Qwen4-35B-A3B-oQ8e-mtp | 58.09 GB (actual) | `plan`, `build`, `architect`, `debugger`; also the default model |
 
-Qwen4-35B-A3B-oQ8e-mtp (the default model; `plan`, `build`, `architect`, `debugger`) was unpinned deliberately so gemma (`scribe`) can load on demand — see the budget note. The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
+Qwen3.6-35B-A3B-oQ4e-mtp was unpinned deliberately (it was pinned before) so gemma (`scribe`) still has an evictable workhorse — see the budget note. The other five served models are not pinned. Sizes are as reported by `/admin/api/models`; actual sizes drift with KV-cache allocation.
 
-Budget note: the pool ceiling is ~100 GB+ and engine-pool overhead counts against it. oMLX evicts unpinned models under memory pressure (LRU; pinned models are protected) — verified: with Qwen4 + Qwen3.6 resident, a gemma inference request (the `scribe` path) preflight-evicts the unpinned residents and loads gemma (~35 GB actual); the next Qwen4 request then evicts gemma and reloads Qwen4. Both transitions are automatic — gemma's load took seconds, and Qwen4's reload recovered the requesting session mid-turn. The earlier failure mode — HTTP 507, 'unload another model' — occurred only when both workhorses were pinned, leaving nothing evictable. Trade-off: `scribe` and Qwen4 work ping-pong — each evicts the other — so alternating them pays a model reload each way. The same headroom math applies to the Qwen3.8 quants: MoE expert offload keeps ~20 GB resident each, but alongside both workhorses the remaining ~8 GiB is too tight — oMLX evicted them within minutes of their last request, so `specialist` (oQ6e) pays a load cost after idle.
+Budget note: the pool ceiling is ~100 GB+ and engine-pool overhead counts against it. oMLX evicts unpinned models under memory pressure (LRU; pinned models are protected) — verified when both workhorses were unpinned: a gemma inference request (the `scribe` path) preflight-evicted the unpinned residents and loaded gemma (~35 GB actual); the next Qwen4 request then evicted gemma and reloaded Qwen4. Both transitions are automatic — gemma's load took seconds, and Qwen4's reload recovered the requesting session mid-turn. The earlier failure mode — HTTP 507, 'unload another model' — occurred only when both workhorses were pinned, leaving nothing evictable. Current arrangement (Qwen4 pinned, Qwen3.6 unpinned): gemma's load evicts Qwen3.6 while Qwen4 stays resident — pinned models are protected, and 58 GB + ~35 GB fits under the ceiling — so the reload ping-pong now falls on `scribe` and Qwen3.6 instead. The same headroom math applies to the Qwen3.8 quants: MoE expert offload keeps ~20 GB resident each, but alongside both workhorses the remaining ~8 GiB is too tight — oMLX evicted them within minutes of their last request, so `specialist` (oQ6e) pays a load cost after idle.
 
 ## Served models
 
@@ -106,6 +106,8 @@ All seven models in this vault, with their native and server-side context length
 | [[Qwen3.8-Flash-Next-oQ6e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ4e-mtp]] | 262144 | 131072 |
 | [[Qwen3.8-Flash-Next-oQ3.5e-mtp]] | 262144 | 131072 |
+
+The engine pool also carries a helper model for Qwen4's DFlash 2 drafting — `Qwen4-35B-A3B-Dflash2` (`RadixArk`, ~0.8 GB, `is_helper` in `/admin/api/models`). It is not a vault model and OpenCode does not route to it; it only backs Qwen4's speculative decoding.
 
 ## How OpenCode connects
 

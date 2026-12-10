@@ -11,10 +11,10 @@
 | Model Alias | Qwen4-35B-A3B-oQ8e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
-| Pinned | Off |
+| Pinned | On |
 | Enable Thinking | On |
 
-Unpinned deliberately (was pinned): oMLX evicts unpinned models under memory pressure, so an unpinned Qwen4 lets gemma (`scribe`) load on demand — see the budget note in [[oMLX]].
+Pinned deliberately (was unpinned): Qwen4 stays resident in the engine pool past the keep-warm window. Qwen3.6 is now the unpinned workhorse, so gemma (`scribe`) still has a model it can evict to load — see the budget note in [[oMLX]].
 
 ## Generation Defaults
 
@@ -35,13 +35,15 @@ Unpinned deliberately (was pinned): oMLX evicts unpinned models under memory pre
 
 | Setting | Value |
 | --- | --- |
-| Lightning MTP | On |
+| Lightning MTP | Off |
 | Adaptive max depth | Model default |
-| DFlash | Off |
+| DFlash | On |
 | VLM MTP | Off |
 | INT8 Activation Prefill | On |
 | Minimum Prompt Tokens | 128 |
 | Prefill Accelerator | Off |
+
+DFlash 2 drafting uses `RadixArk/Qwen4-35B-A3B-Dflash2` as a batched drafter — a ~0.8 GB helper model (block=4, adaptive, target layers [19, 23, 27, 31, 35]), enabled in the oMLX admin GUI. The alias still says `mtp`, but speculation now runs through DFlash 2; the server log at model load confirms the drafter.
 
 ## Memory Saving
 

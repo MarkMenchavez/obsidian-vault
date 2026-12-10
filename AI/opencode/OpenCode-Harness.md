@@ -11,7 +11,7 @@ OpenCode is the agent harness that runs the model loop (prompt, tools, responses
 | Component | Version |
 | --- | --- |
 | OpenCode (harness CLI) | 2.5.0 |
-| oMLX (inference engine) | 0.8.5 |
+| oMLX (inference engine) | 0.8.6rc1 |
 | Obsidian | 1.15.1 |
 | OpenCode plugin (Obsidian) | 2.4.1 |
 

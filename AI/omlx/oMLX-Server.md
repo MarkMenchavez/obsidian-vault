@@ -77,7 +77,7 @@ Revisit trigger: a workload demands more than its served window — observed tru
 | --- | --- |
 | App | `/Applications/oMLX.app` (macOS) |
 | CLI | `/Applications/oMLX.app/Contents/MacOS/omlx-cli` |
-| Server version | 0.8.5 |
+| Server version | 0.8.6rc1 |
 | MLX engine | 0.32.5 |
 | mlx-lm | 0.32.3.dev8+g0d4d3d04f |
 | mlx-vlm | 0.8.1 |

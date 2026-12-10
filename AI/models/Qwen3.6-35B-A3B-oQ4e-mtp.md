@@ -12,8 +12,10 @@
 | Model Alias | Qwen3.6-35B-A3B-oQ4e-mtp |
 | Model Type | Autodetect |
 | TTL (Seconds) | Default (1800) |
-| Pinned | On |
+| Pinned | Off |
 | Enable Thinking | On |
+
+Unpinned deliberately (was pinned): Qwen4 now carries the pin, so this is the evictable workhorse for gemma (`scribe`) — see the budget note in [[oMLX]].
 
 ## Generation Defaults
 
